@@ -72,24 +72,27 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
-    case "aviator": { // LoopKid: rounded aviator cap with a centre seam, goggles pushed up, dark green ear flaps
+    case "aviator": { // LoopKid: big rounded aviator helmet with a centre seam, thick rim, goggles pushed up, dark green ear pads
       mat.flatShading = false;
       const flap = new THREE.MeshStandardMaterial({ color: "#2f6e25", roughness: 0.8 });
       const strap = new THREE.MeshStandardMaterial({ color: "#7a4a22", roughness: 0.7 });
-      const lens = new THREE.MeshStandardMaterial({ color: "#ffa21a", roughness: 0.25, emissive: "#7a3d00", emissiveIntensity: 0.25 });
-      const seam = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.8), roughness: 0.75 });
-      add(grp, cap(R + 0.04, 0.62, 24), mat, [0, 0.9, 0]);
-      add(grp, new THREE.CylinderGeometry(R + 0.07, R + 0.07, 0.14, 24), mat, [0, 0.93, 0]);
-      const sm = add(grp, new THREE.TorusGeometry(R + 0.04, 0.02, 6, 32, Math.PI), seam, [0, 0.9, 0], [0, Math.PI / 2, 0], [1, 0.62 / (R + 0.04), 1]);
+      const lens = new THREE.MeshStandardMaterial({ color: "#ffa21a", roughness: 0.25, emissive: "#7a3d00", emissiveIntensity: 0.3 });
+      const seam = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.78), roughness: 0.75 });
+      const D = 0.74, DH = 0.74, Y0 = 0.91;                       // dome radius, dome height, dome base
+      add(grp, cap(D, DH, 32), mat, [0, Y0, -0.02]);
+      // the helmet comes down over the back and sides of the head (open at the front for the face)
+      add(grp, new THREE.CylinderGeometry(D - 0.02, D - 0.04, 0.5, 32, 1, true, Math.PI * 0.36, Math.PI * 1.28), mat, [0, Y0 - 0.25, -0.02]);
+      add(grp, new THREE.TorusGeometry(D - 0.01, 0.075, 10, 40), mat, [0, Y0, -0.02], [Math.PI / 2, 0, 0]);       // thick rim
+      const sm = add(grp, new THREE.TorusGeometry(D, 0.022, 6, 40, Math.PI), seam, [0, Y0, -0.02], [0, Math.PI / 2, 0], [1, DH / D, 1]);
       sm.castShadow = false;
-      for (const sx of [-1, 1]) add(grp, box, flap, [sx * 0.66, 0.5, 0.02], [0, 0, 0], [0.16, 0.8, 0.52]);
-      add(grp, new THREE.TorusGeometry(R + 0.03, 0.04, 8, 40), strap, [0, 1.1, 0], [Math.PI / 2, 0, 0]);
+      for (const sx of [-1, 1]) add(grp, new THREE.CapsuleGeometry(0.2, 0.42, 6, 14), flap, [sx * 0.74, 0.44, 0.08], [0, 0, 0], [0.75, 1, 1.35]);
+      add(grp, new THREE.TorusGeometry(D + 0.005, 0.045, 8, 48), strap, [0, 1.16, -0.02], [Math.PI / 2, 0, 0]);
       for (const sx of [-1, 1]) {
-        const g = new THREE.Group(); g.position.set(sx * 0.23, 1.14, 0.58); g.rotation.set(-0.5, sx * 0.3, 0); grp.add(g);
-        add(g, new THREE.TorusGeometry(0.16, 0.045, 8, 20), strap, [0, 0, 0]);
-        add(g, new THREE.CylinderGeometry(0.16, 0.16, 0.04, 20), lens, [0, 0, 0], [Math.PI / 2, 0, 0]);
+        const g = new THREE.Group(); g.position.set(sx * 0.29, 1.21, 0.6); g.rotation.set(-0.38, sx * 0.42, 0); grp.add(g);
+        add(g, new THREE.TorusGeometry(0.22, 0.065, 10, 24), strap, [0, 0, 0]);
+        add(g, new THREE.CylinderGeometry(0.22, 0.22, 0.05, 24), lens, [0, 0, 0], [Math.PI / 2, 0, 0]);
       }
-      add(grp, box, strap, [0, 1.14, 0.63], [-0.5, 0, 0], [0.14, 0.07, 0.06]);
+      add(grp, box, strap, [0, 1.21, 0.69], [-0.38, 0, 0], [0.16, 0.08, 0.07]);
       break;
     }
     case "beanie": // H11

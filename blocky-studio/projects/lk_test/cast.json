@@ -1,0 +1,14 @@
+{
+  "a_jacket": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
+               "outfit": { "torso": { "kind": "varsity", "color": "#9be020", "strip": "#2f6e25", "trim": "#7a4a22" }, "sleeves": { "color": "#9be020", "cuff": "#2f6e25" },
+                           "legs": { "color": "#5a4632", "shoes": "#7a4a22" } } },
+  "b_coat":   { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
+               "outfit": { "torso": { "kind": "coat", "color": "#9be020", "trim": "#7a4a22" }, "sleeves": { "color": "#9be020", "cuff": "#2f6e25" },
+                           "legs": { "color": "#2f3a2a", "shoes": "#7a4a22" } } },
+  "c_stripes": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
+               "outfit": { "torso": { "kind": "stripes", "color": "#9be020", "color2": "#2f6e25", "bands": 5 }, "sleeves": { "color": "#9be020", "cuff": "#2f6e25" },
+                           "legs": { "color": "#1c1c1c", "shoes": "#7a4a22" } } },
+  "old_plain": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
+               "outfit": { "torso": { "kind": "plain", "color": "#9be020" }, "sleeves": { "color": "#9be020" },
+                           "legs": { "color": "#1c1c1c", "shoes": "#151515" } } }
+}

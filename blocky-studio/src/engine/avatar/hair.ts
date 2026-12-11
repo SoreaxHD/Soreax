@@ -86,7 +86,8 @@ export const buildHair = (style: HairStyle, color: string) => {
       const sm = add(grp, new THREE.TorusGeometry(D, 0.022, 6, 40, Math.PI), seam, [0, Y0, -0.02], [0, Math.PI / 2, 0], [1, DH / D, 1]);
       sm.castShadow = false;
       for (const sx of [-1, 1]) add(grp, new THREE.CapsuleGeometry(0.2, 0.42, 6, 14), flap, [sx * 0.74, 0.44, 0.08], [0, 0, 0], [0.75, 1, 1.35]);
-      add(grp, new THREE.TorusGeometry(D + 0.005, 0.045, 8, 48), strap, [0, 1.16, -0.02], [Math.PI / 2, 0, 0]);
+      // the goggle strap runs from behind the goggles down the sides and round the back just above the rim (tilted, not level)
+      add(grp, new THREE.TorusGeometry(D + 0.015, 0.05, 8, 56, Math.PI * 1.44), strap, [0, 1.06, -0.03], [Math.PI / 2 - 0.2, 0, Math.PI * 0.78]); // open at the front: it ends at the goggles' outer rims
       for (const sx of [-1, 1]) {
         const g = new THREE.Group(); g.position.set(sx * 0.29, 1.21, 0.6); g.rotation.set(-0.38, sx * 0.42, 0); grp.add(g);
         add(g, new THREE.TorusGeometry(0.22, 0.065, 10, 24), strap, [0, 0, 0]);

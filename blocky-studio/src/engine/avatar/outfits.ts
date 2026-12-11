@@ -72,9 +72,6 @@ export const torsoFront = (p: TorsoPrint) =>
       g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.42 * S, 0.14 * S); g.lineTo(0.5 * S, 0.04 * S); g.lineTo(0.58 * S, 0.14 * S); g.lineTo(0.67 * S, 0); g.stroke();
       g.fillStyle = tie; g.beginPath(); g.moveTo(0.47 * S, 0.05 * S); g.lineTo(0.53 * S, 0.05 * S); g.lineTo(0.515 * S, 0.1 * S); g.lineTo(0.55 * S, 0.4 * S);
       g.lineTo(0.5 * S, 0.47 * S); g.lineTo(0.45 * S, 0.4 * S); g.lineTo(0.485 * S, 0.1 * S); g.closePath(); g.fill();                             // tie
-      g.strokeStyle = trim; g.lineWidth = 0.008 * S; g.setLineDash([0.02 * S, 0.014 * S]);                                                            // stitched edges of the vest
-      g.beginPath(); g.moveTo(0.25 * S, 0); g.lineTo(0.5 * S, 0.55 * S); g.lineTo(0.75 * S, 0); g.stroke();
-      g.beginPath(); g.moveTo(0.04 * S, 0); g.lineTo(0.04 * S, 0.8 * S); g.moveTo(0.96 * S, 0); g.lineTo(0.96 * S, 0.8 * S); g.stroke(); g.setLineDash([]);
       g.fillStyle = trim; for (const v of [0.6, 0.68, 0.76]) { g.beginPath(); g.arc(0.5 * S, v * S, 0.013 * S, 0, Math.PI * 2); g.fill(); }  // buttons
       g.fillStyle = belt; g.fillRect(0, 0.84 * S, S, 0.11 * S);                                                                                         // belt and buckle
       g.strokeStyle = trim; g.lineWidth = 0.012 * S; g.strokeRect(0.45 * S, 0.855 * S, 0.1 * S, 0.08 * S);
@@ -102,7 +99,6 @@ export const torsoSide = (p: TorsoPrint) =>
       const S = 256, belt = p.belt ?? "#151515", ink = "#1a1a1e";
       g.fillStyle = p.shirt; g.fillRect(0, 0, S, S);
       g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0, 0.12 * S, S);
-      g.strokeStyle = ink; g.lineWidth = 3; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(0.55 * S, 0); g.lineTo(0.55 * S, 0.58 * S); g.stroke(); g.setLineDash([]);
       g.fillStyle = p.shirt; g.fillRect(0, 0.6 * S, S, 0.1 * S); g.strokeStyle = ink; g.lineWidth = 4; g.strokeRect(-4, 0.6 * S, S + 8, 0.1 * S);
       g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(0, 0.675 * S); g.lineTo(S, 0.675 * S); g.stroke(); g.setLineDash([]);
       g.lineWidth = 5; g.fillStyle = p.shirt; g.fillRect(0.48 * S, 0.54 * S, 0.12 * S, 0.22 * S); g.strokeRect(0.48 * S, 0.54 * S, 0.12 * S, 0.22 * S);
@@ -117,7 +113,6 @@ export const torsoBack = (p: TorsoPrint) => {
     const S = 512, belt = p.belt ?? "#151515", trim = p.trim ?? "#d8d8d8";
     g.fillStyle = p.shirt; g.fillRect(0, 0, S, S);
     g.fillStyle = p.color; g.beginPath(); g.moveTo(0.1 * S, 0); g.lineTo(0.9 * S, 0); g.lineTo(0.95 * S, 0.3 * S); g.lineTo(0.95 * S, S); g.lineTo(0.05 * S, S); g.lineTo(0.05 * S, 0.3 * S); g.closePath(); g.fill();
-    g.strokeStyle = trim; g.lineWidth = 0.008 * S; g.setLineDash([0.02 * S, 0.014 * S]); g.beginPath(); g.moveTo(0.5 * S, 0.05 * S); g.lineTo(0.5 * S, 0.8 * S); g.stroke(); g.setLineDash([]);
     g.fillStyle = belt; g.fillRect(0, 0.82 * S, S, 0.12 * S);
     g.strokeStyle = trim; g.lineWidth = 0.01 * S; g.strokeRect(0.47 * S, 0.845 * S, 0.06 * S, 0.06 * S);
   });

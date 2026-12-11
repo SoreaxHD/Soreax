@@ -7,7 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
-import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
+import { armSide, headTexture, legSide, torsoBack, torsoFront, torsoSide } from "./outfits";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -43,7 +43,7 @@ export class Avatar {
 
     // torso material order: +x, -x, +y, -y, +z (front), -z
     const side = mat({ map: torsoSide(outfit.torso) }), top = mat({ color: outfit.torso.color });
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), side]));
+    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }), mat({ map: torsoBack(outfit.torso) })]));
     torso.position.y = 3;
     this.lean.add(torso);
 

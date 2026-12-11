@@ -10,6 +10,7 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
+  z.object({ kind: z.literal("vest"), color: hex, shirt: hex, tie: hex.optional(), belt: hex.optional(), trim: hex.optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -18,8 +19,8 @@ export const characterDef = z.object({
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({
     torso,
-    sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
-    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
+    sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional(), lower: hex.optional(), split: z.number().min(0).max(1).optional(), band: hex.optional() }).strict().optional(),
+    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(), lower: hex.optional(), split: z.number().min(0).max(1).optional(), band: hex.optional() }).strict(),
   }).strict(),
 }).strict();
 

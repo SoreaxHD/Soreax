@@ -7,12 +7,13 @@ export type TorsoPrint =
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
   | { kind: "plaid"; color: string; color2: string }
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "vest"; color: string; shirt: string; tie?: string; belt?: string; trim?: string }; // waistcoat over a collared shirt and tie, belt at the hem
 
 export type Outfit = {
   torso: TorsoPrint;
-  sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
-  legs: { color: string; length?: number; shoes?: string }; // length < 1 = shorts (rest is skin)
+  sleeves?: { color: string; length?: number; cuff?: string; lower?: string; split?: number; band?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour; lower = colour from split (0..1) down, band = stitched seam colour at the split
+  legs: { color: string; length?: number; shoes?: string; lower?: string; split?: number; band?: string }; // length < 1 = shorts (rest is skin); lower = boots/socks colour from split down; band = knee band colour
 };
 
 const cache = new Map<string, THREE.Texture>();
@@ -64,6 +65,20 @@ export const torsoFront = (p: TorsoPrint) =>
       }
       hem(g, S, trim, 0, 0.33); hem(g, S, trim, 0.64, 1);
     }
+    if (p.kind === "vest") {
+      const trim = p.trim ?? "#d8d8d8", belt = p.belt ?? "#151515", tie = p.tie ?? "#151515";
+      g.fillStyle = p.shirt; g.beginPath(); g.moveTo(0.27 * S, 0); g.lineTo(0.73 * S, 0); g.lineTo(0.5 * S, 0.52 * S); g.closePath(); g.fill();   // shirt in the V of the vest
+      g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 0.01 * S;                                                                                    // collar points
+      g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.42 * S, 0.14 * S); g.lineTo(0.5 * S, 0.04 * S); g.lineTo(0.58 * S, 0.14 * S); g.lineTo(0.67 * S, 0); g.stroke();
+      g.fillStyle = tie; g.beginPath(); g.moveTo(0.47 * S, 0.05 * S); g.lineTo(0.53 * S, 0.05 * S); g.lineTo(0.515 * S, 0.1 * S); g.lineTo(0.55 * S, 0.4 * S);
+      g.lineTo(0.5 * S, 0.47 * S); g.lineTo(0.45 * S, 0.4 * S); g.lineTo(0.485 * S, 0.1 * S); g.closePath(); g.fill();                             // tie
+      g.strokeStyle = trim; g.lineWidth = 0.008 * S; g.setLineDash([0.02 * S, 0.014 * S]);                                                            // stitched edges of the vest
+      g.beginPath(); g.moveTo(0.25 * S, 0); g.lineTo(0.5 * S, 0.55 * S); g.lineTo(0.75 * S, 0); g.stroke();
+      g.beginPath(); g.moveTo(0.04 * S, 0); g.lineTo(0.04 * S, 0.8 * S); g.moveTo(0.96 * S, 0); g.lineTo(0.96 * S, 0.8 * S); g.stroke(); g.setLineDash([]);
+      g.fillStyle = trim; for (const v of [0.6, 0.68, 0.76]) { g.beginPath(); g.arc(0.5 * S, v * S, 0.013 * S, 0, Math.PI * 2); g.fill(); }  // buttons
+      g.fillStyle = belt; g.fillRect(0, 0.84 * S, S, 0.11 * S);                                                                                         // belt and buckle
+      g.strokeStyle = trim; g.lineWidth = 0.012 * S; g.strokeRect(0.45 * S, 0.855 * S, 0.1 * S, 0.08 * S);
+    }
     if (p.kind === "coat") {
       const dark = "rgba(0,0,0,0.28)", light = "rgba(255,255,255,0.16)";
       g.fillStyle = light; g.beginPath(); g.moveTo(0.5 * S, 0.3 * S); g.lineTo(0.2 * S, 0); g.lineTo(0.5 * S, 0); g.closePath(); g.fill();        // collar, two lapels
@@ -83,7 +98,30 @@ export const torsoSide = (p: TorsoPrint) =>
     body(g, 256, p);
     if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
+    if (p.kind === "vest") { // sides: the shirt shows, with a seam and a strap with a buckle loop, and the belt below
+      const S = 256, belt = p.belt ?? "#151515", ink = "#1a1a1e";
+      g.fillStyle = p.shirt; g.fillRect(0, 0, S, S);
+      g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(0, 0, 0.12 * S, S);
+      g.strokeStyle = ink; g.lineWidth = 3; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(0.55 * S, 0); g.lineTo(0.55 * S, 0.58 * S); g.stroke(); g.setLineDash([]);
+      g.fillStyle = p.shirt; g.fillRect(0, 0.6 * S, S, 0.1 * S); g.strokeStyle = ink; g.lineWidth = 4; g.strokeRect(-4, 0.6 * S, S + 8, 0.1 * S);
+      g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(0, 0.675 * S); g.lineTo(S, 0.675 * S); g.stroke(); g.setLineDash([]);
+      g.lineWidth = 5; g.fillStyle = p.shirt; g.fillRect(0.48 * S, 0.54 * S, 0.12 * S, 0.22 * S); g.strokeRect(0.48 * S, 0.54 * S, 0.12 * S, 0.22 * S);
+      g.fillStyle = belt; g.fillRect(0, 0.78 * S, S, 0.22 * S);
+    }
   });
+
+/** torso back: the vest from behind (shirt at the edges, belt with a small buckle); other prints use the side texture */
+export const torsoBack = (p: TorsoPrint) => {
+  if (p.kind !== "vest") return torsoSide(p);
+  return tex("tb" + JSON.stringify(p), 512, 512, (g) => {
+    const S = 512, belt = p.belt ?? "#151515", trim = p.trim ?? "#d8d8d8";
+    g.fillStyle = p.shirt; g.fillRect(0, 0, S, S);
+    g.fillStyle = p.color; g.beginPath(); g.moveTo(0.1 * S, 0); g.lineTo(0.9 * S, 0); g.lineTo(0.95 * S, 0.3 * S); g.lineTo(0.95 * S, S); g.lineTo(0.05 * S, S); g.lineTo(0.05 * S, 0.3 * S); g.closePath(); g.fill();
+    g.strokeStyle = trim; g.lineWidth = 0.008 * S; g.setLineDash([0.02 * S, 0.014 * S]); g.beginPath(); g.moveTo(0.5 * S, 0.05 * S); g.lineTo(0.5 * S, 0.8 * S); g.stroke(); g.setLineDash([]);
+    g.fillStyle = belt; g.fillRect(0, 0.82 * S, S, 0.12 * S);
+    g.strokeStyle = trim; g.lineWidth = 0.01 * S; g.strokeRect(0.47 * S, 0.845 * S, 0.06 * S, 0.06 * S);
+  });
+};
 
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */
 export const armSide = (o: Outfit, skin: string) => {
@@ -92,6 +130,14 @@ export const armSide = (o: Outfit, skin: string) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
+    if (s.lower) { const sp = s.split ?? 0.66; g.fillStyle = s.lower; g.fillRect(0, 256 * sp, 128, 256 * (len - sp)); g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(0, 256 * (sp + 0.08), 128, 3); }
+    if (s.band) { // a rolled cuff above the split: two dark seams with a stitched line between them
+      const sp = s.split ?? 0.66, y0 = 256 * (sp - 0.13), y1 = 256 * (sp - 0.05);
+      g.fillStyle = s.band; g.fillRect(0, y0, 128, 5); g.fillRect(0, y1, 128, 6);
+      for (let x = 3; x < 128; x += 12) g.fillRect(x, y0 + 10, 7, 2);
+      g.fillStyle = "rgba(0,0,0,0.08)"; g.fillRect(0, y0 + 5, 128, y1 - y0 - 5);
+      if (s.lower) { g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(0, 256 * (sp + 0.17), 128, 3); }
+    }
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
@@ -105,6 +151,13 @@ export const legSide = (o: Outfit, skin: string) =>
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
+    if (o.legs.band) { g.fillStyle = o.legs.band; g.fillRect(0, 256 * 0.42, 128, 256 * 0.09); g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(0, 256 * 0.42, 128, 3); }
+    if (o.legs.lower) { // boots: the top edge is ragged, like folded-over cloth
+      const sp = o.legs.split ?? 0.68; g.fillStyle = o.legs.lower; g.beginPath(); g.moveTo(0, 256 * (sp + 0.03));
+      for (let x = 0; x <= 128; x += 16) g.lineTo(x, 256 * (sp + ((x / 16) % 2 ? -0.015 : 0.03)));
+      g.lineTo(128, 256); g.lineTo(0, 256); g.closePath(); g.fill();
+      g.fillStyle = "rgba(0,0,0,0.12)"; for (const v of [0.8, 0.86]) g.fillRect(10, 256 * v, 108, 2);
+    }
     g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
   });
 

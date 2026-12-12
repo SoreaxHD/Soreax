@@ -74,6 +74,14 @@ Earlier:
 - **Pauses.** The stand-in voice left a median pause of 0.56–0.58 s; the target's is 0.36 s. Ask the narrator to keep
   the gaps between sentences short.
 
+- **Render in parallel chunks on a machine without a GPU.** One `remotion render` with `--concurrency=3` shares a single
+  software-GL process: it reached about 37 frames a minute and then slowed to 3 a minute as that process grew to 4 GB.
+  Bundle once (`npx remotion bundle src/index.ts --out-dir=<dir>`), render 80-frame chunks with `--frames=a-b --muted
+  --concurrency=1`, four at a time (`xargs -P 4`), join them with ffmpeg's concat demuxer (`-c copy`) and add the mixed
+  audio. Radio (1527 frames) took about 25 minutes that way.
+- **The user prefers the sunny suburb to the grey brick street** for LoopKid videos: use the `suburb` set with the
+  `SUBURB_DAY` look for streets (road 14 wide by default; the user asked for it a little wider than 10).
+
 ## Built in
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).

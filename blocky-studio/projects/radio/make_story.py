@@ -53,7 +53,7 @@ def S(id, cue, base, actors, camera, **kw):
 
 # 1 In this town,
 S("town", 0, STREET, [A("mom", [-4, -14], 160), A("neighbour", [3, -22], 200)],
-  push([4, 9, 16], [-6, 4, -30], 0.08), crowds=[{"palette": "fire", "count": 40, "area": [-8, -70, 8, -6], "facing": 180, "walk": 0.6, "bothWays": True, "seed": 4}],
+  push([4, 9, 16], [-6, 4, -30], 0.08), crowds=[{"palette": "fire", "count": 9, "area": [-8, -60, 8, -16], "facing": 180, "walk": 0.6, "bothWays": True, "seed": 4}],
   shadow={"focus": [-2, 0, -20], "extent": 50}, sound="whoosh")
 # 2 the radio plays the one song
 S("radio_intro", 3, dict(BED, setParams={"radioOn": True}), [], push([-1.4, 4.6, -4.3], RADIO, 0.18), shadow={"focus": [-4, 2, -8], "extent": 8})
@@ -62,7 +62,7 @@ S("listen", 9, dict(BED), [A("loopkid", [-1.0, -8.0], -90, ("happyArcs",))],
   push([-3.4, 4.7, -4.4], [-1.0, 4.2, -8.0], 0.1), shadow={"focus": [-2, 2, -8], "extent": 10})
 # 4 Most people use it to figure out who they'll
 S("people", 12, STREET, [A("neighbour", [-2, -8], 30, ("smug",)), A("bro", [10, -40], 180)],
-  push([6, 5.5, 6], [-3, 4.2, -10], 0.1), crowds=[{"palette": "fire", "count": 30, "area": [-8, -60, 8, -14], "facing": 0, "walk": 0.7, "bothWays": True, "seed": 9}],
+  push([6, 5.5, 6], [-3, 4.2, -10], 0.1), crowds=[{"palette": "fire", "count": 6, "area": [-8, -60, 8, -24], "facing": 0, "walk": 0.7, "bothWays": True, "seed": 9}],
   shadow={"focus": [-2, 0, -12], "extent": 30})
 # 5 spend the day with.
 S("meet", 21, STREET, [A("neighbour", [-3.5, -8], 40, ("bigHappy",), clips=[{"clip": "wave", "word": 21}]),

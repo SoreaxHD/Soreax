@@ -4,10 +4,10 @@
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0.00 | 0.70 | In this town, | fireStreet | DAY_SUN | mom [neutralTalk]; neighbour [neutralTalk] | 40 fire crowd | very wide, push-in 8 % | whoosh |
+| 1 | 0.00 | 0.70 | In this town, | fireStreet | DAY_SUN | mom [neutralTalk]; neighbour [neutralTalk] | 9 fire crowd | very wide, push-in 8 % | whoosh |
 | 2 | 0.70 | 1.27 | the radio plays the one song | bedroom | BEDROOM_NIGHT | — | — | close-up, push-in 18 % | — |
 | 3 | 1.97 | 0.87 | you'll hear tomorrow. | bedroom | BEDROOM_NIGHT | loopkid [happyArcs] | — | close-up, push-in 10 % | — |
-| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | fireStreet | DAY_SUN | neighbour [smug]; bro [neutralTalk] | 30 fire crowd | wide, push-in 10 % | — |
+| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | fireStreet | DAY_SUN | neighbour [smug]; bro [neutralTalk] | 6 fire crowd | wide, push-in 10 % | — |
 | 5 | 4.07 | 0.87 | spend the day with. | fireStreet | DAY_SUN | neighbour [bigHappy] (wave); mom [laugh] (wave) | — | medium, push-in 10 % | — |
 | 6 | 4.93 | 1.60 | My dad heard his wedding song the night before | bedroom | BEDROOM_NIGHT | dad [neutralTalk → happyArcs] | — | close-up, push-in 12 % | — |
 | 7 | 6.53 | 1.10 | he met my mom. | fireStreet | DAY_SUN | dad [bigHappy]; mom [happyArcs] | — | medium, push-in 12 % | — |

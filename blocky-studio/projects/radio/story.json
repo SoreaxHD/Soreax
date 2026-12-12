@@ -86,12 +86,12 @@
    "crowds": [
     {
      "palette": "fire",
-     "count": 40,
+     "count": 9,
      "area": [
       -8,
-      -70,
+      -60,
       8,
-      -6
+      -16
      ],
      "facing": 180,
      "walk": 0.6,
@@ -303,12 +303,12 @@
    "crowds": [
     {
      "palette": "fire",
-     "count": 30,
+     "count": 6,
      "area": [
       -8,
       -60,
       8,
-      -14
+      -24
      ],
      "facing": 0,
      "walk": 0.7,

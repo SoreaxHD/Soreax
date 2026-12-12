@@ -6,7 +6,7 @@ import * as THREE from "three";
 import defaultCast from "../../../data/cast.json";
 import { castFile } from "../../schema/cast";
 import { clips, evalClip } from "../anim/clips";
-import { Avatar } from "../avatar/build";
+import { makeAvatar, type AnyAvatar } from "../avatar";
 import { EXPRESSIONS } from "../avatar/faces";
 import { dayRig, programs, type Engine } from "../Engine";
 
@@ -24,9 +24,9 @@ const grid = (e: Engine, n: number, perRow: number, dx: number, dz: number, plac
 programs.add("sheet.cast", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast);
-  const avatars: Avatar[] = [];
+  const avatars: AnyAvatar[] = [];
   grid(e, ids.length, 5, 4.4, 6.5, (i, x, z) => {
-    const a = new Avatar(cast[ids[i]], "neutralTalk");
+    const a = makeAvatar(cast[ids[i]], "neutralTalk");
     a.root.position.set(x, 0, z);
     e.scene.add(a.root);
     avatars.push(a);
@@ -42,7 +42,7 @@ programs.add("sheet.faces", (e, props) => {
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], names = Object.keys(EXPRESSIONS);
   // heads only, close enough to read every drawing; order matches Object.keys(EXPRESSIONS): left to right, top to bottom
   names.forEach((n, i) => {
-    const a = new Avatar(def, n);
+    const a = makeAvatar(def, n);
     a.showOnlyHead();
     a.root.position.set(((i % 6) - 2.5) * 1.9, -Math.floor(i / 6) * 1.9, 0);
     e.scene.add(a.root);
@@ -60,7 +60,7 @@ programs.add("sheet.heads", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), ids = Object.keys(cast).slice(0, 6), yaws = [0, 0.75, Math.PI / 2, Math.PI];
   ids.forEach((id, c) => yaws.forEach((yaw, r) => {
-    const a = new Avatar(cast[id], "neutralTalk");
+    const a = makeAvatar(cast[id], "neutralTalk");
     a.showOnlyHead();
     a.root.position.set((c - (ids.length - 1) / 2) * 2.0, 6 - r * 2.0, 0);
     a.root.rotation.y = yaw;
@@ -77,9 +77,9 @@ programs.add("sheet.heads", (e, props) => {
 programs.add("sheet.clips", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], ids = clips.ids().filter((c) => c !== "rest");
-  const avatars: { a: Avatar; clip: string }[] = [];
+  const avatars: { a: AnyAvatar; clip: string }[] = [];
   grid(e, ids.length, 4, 5.2, 7.5, (i, x, z) => {
-    const a = new Avatar(def, "neutralTalk");
+    const a = makeAvatar(def, "neutralTalk");
     a.root.position.set(x, 0, z);
     a.root.rotation.y = 0.35;
     e.scene.add(a.root);

@@ -14,6 +14,9 @@ const torso = z.discriminatedUnion("kind", [
 ]);
 
 export const characterDef = z.object({
+  /** a 3D model (FBX with an R15 skeleton) under public/, used instead of the block avatar; the other fields stay
+   *  as the fallback look and for colour checks */
+  model: z.string().regex(/^[\w./-]+\.fbx$/).optional(),
   skin: hex,
   eyes: z.enum(["round", "ovals", "shine", "small"]).optional(),
   accessories: z.array(z.enum(["halo", "blindfold", "katanas"])).optional(),

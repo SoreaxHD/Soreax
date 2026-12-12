@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { makeModelChar, hasModel, autoStyle } from './model.js';
 export { THREE };
 
 // ---------- utils ----------
@@ -200,6 +201,12 @@ export function lam(color, opts = {}) { return new THREE.MeshStandardMaterial({ 
 export function makeChar(o = {}) {
   const { skin = '#f0c29b', shirt = '#c0392b', pattern = null, accent = '#fff', pants = '#2d3e66', jeans = true,
     shoes = '#ffffff', shoeAccent = '#e53935', hair = '#4a2f1b', hairStyle = 'short', expr = 'neutral', scale = 1, kid = false, bow = null, faceStyle = '', sole = '#f1f1f1' } = o; const FS = faceStyle ? '#' + faceStyle : '';
+  if (o.model && hasModel()) { // LoopKid's Roblox model; 'auto' = a look built from the character's own colours
+    let hair = null;
+    if (o.model !== 'loopkid') { const donor = makeChar({ ...o, model: null, scale: 1, kid: false }); ALL_CHARS.pop(); hair = donor.head.children.find((c) => c.isGroup) || null; if (hair) hair.removeFromParent(); }
+    const style = o.model === 'auto' ? autoStyle(o) : o.model;
+    const ch = makeModelChar(style, { scale: scale * (kid ? 0.8 : 1), skin, hair, faceTex, expr }); ch.expr = expr; ALL_CHARS.push(ch); return ch;
+  }
   const root = new THREE.Group();
   const body = new THREE.Group(); root.add(body);
   const std = (p) => new THREE.MeshStandardMaterial({ roughness: 0.55, ...p });
@@ -407,15 +414,15 @@ export function buildTown(scene, { night = true } = {}) {
     const hs = makeHouse({ wall: walls[k % walls.length], roof: roofs[k % roofs.length], shutter: shut[k % 4], lit: night && k % 3 !== 1 }); k++;
     hs.scale.setScalar(2.0); hs.position.set(side * 23.5, 0, z); hs.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; scene.add(hs);
     const path = plane(2.6, 7.5, new THREE.MeshStandardMaterial({ map: concreteTex([1, 2]) }), side * 11.7, 0.05, z, scene); path.rotation.x = -Math.PI / 2; path.rotation.z = Math.PI / 2;
-    const tree = (k % 3 === 0 ? makePineTree(1.9) : makeRoundTree(1.55 + (k % 2) * 0.2, k)); tree.position.set(side * 12.6, 0, z + 13); scene.add(tree);
+    const tree = (k % 3 === 0 ? makePineTree(1.9) : makeRoundTree(1.55 + (k % 2) * 0.2, k)); tree.position.set(side * 17, 0, z + 13); scene.add(tree);
     for (const dz of [-6.6, 6.6]) { const fence = makeFence(9.5); fence.scale.setScalar(1.25); fence.position.set(side * 8.4, 0, z + dz); fence.rotation.y = Math.PI / 2; scene.add(fence); }
-    const mb = makeMailbox(['#d32f2f', '#1565c0', '#2e7d32'][k % 3]); mb.scale.setScalar(1.6); mb.position.set(side * 9.3, 0, z + 2.2); scene.add(mb);
+    const mb = makeMailbox(['#d32f2f', '#1565c0', '#2e7d32'][k % 3]); mb.scale.setScalar(1.6); mb.position.set(side * 8.3, 0, z + 2.2); scene.add(mb);
     for (const dz of [-4, 4]) { const bush = makeBush(1.4, k % 2 ? '#3f9a36' : '#4caf50'); bush.position.set(side * 13.2, 0, z + dz); scene.add(bush); }
     const fl = makeFlowers(16, 5, k); fl.position.set(side * 9.6, 0, z - 7); fl.rotation.y = Math.PI / 2; scene.add(fl);
     if (k % 3 !== 2 && !(side < 0 && Math.abs(z + 4) < 16)) { const car = makeCar(['#1e88e5', '#e53935', '#fdd835', '#43a047', '#f5f5f5', '#8e24aa'][k % 6]); car.position.set(side * 2.55, 0, z + 9); car.userData.car = true; car.rotation.y = side > 0 ? 0 : Math.PI; scene.add(car); }
   }
   const poles = []; for (let z = -130; z <= 60; z += 24) { const pp = makePowerPole(15); pp.position.set(-8.4, 0, z + 5); scene.add(pp); poles.push([-8.4, z + 5]); } addWires(scene, poles, 14.2);
-  const hy = makeHydrant(); hy.scale.setScalar(1.6); hy.position.set(8.6, 0, 13); scene.add(hy);
+  const hy = makeHydrant(); hy.scale.setScalar(1.6); hy.position.set(7.6, 0, 6); scene.add(hy);
   return scene;
 }
 

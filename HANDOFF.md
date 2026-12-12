@@ -19,15 +19,17 @@ Read this first in a new chat. The user writes German; answer in German.
 - Skill `animate-roblox-characters` saved in `.claude/skills/`; it needs Blender MCP and Roblox Studio on the
   user's own PC (not available in a cloud session).
 
-## Next
-1. Schutzengel (episode 2) remake in Engine A: `engine-a/angel/` still uses the old block characters. Port the
-   model cast from `radio/`: copy `model.js` and `LoopKid.fbx`, take the `loadModel` / `ch.apply()` lines from
-   `radio/main.js` and the `makeChar` model branch from `radio/lib.js` (angel's `lib.js` differs from radio's, so
-   merge by hand), add `model: '<style>'` to the cast constants in `shots.js` with new `STYLES` for its characters.
-   Check stills, then `./render.sh angel` and send the MP4.
-2. Ask the user for feedback on the Radio renders before changing the look further.
+- Schutzengel (episode 2) remade in Engine A with the model cast (`engine-a/angel/`, render `angel/out.mp4`,
+  56.6 s, not in git): own STYLES for dad, mom, man, officer, mayor, girl; crowds and angels on `model: 'auto'`;
+  caps, sash, life jacket, wings and halos on `headSlot` / `torsoSlot`. LoopKid stays kid-sized (0.8) in this
+  episode because its shots are framed for that (in Radio he is full size).
 
-## Rendering on this cloud machine
-- No GPU: renders run on software GL. Engine A takes about 30–40 minutes for 51 s with 4 workers.
+## Next
+1. Ask the user for feedback on the Schutzengel and Radio renders before changing the look further.
+
+## Rendering
+- On the user's Windows PC (`E:\Soreax`): Node, ffmpeg and Playwright Chromium are installed; run `render.sh` from
+  Git Bash with Node and ffmpeg on the PATH (see `engine-a/README.md`). Schutzengel: 25 minutes with 6 workers.
+- On a cloud machine: no GPU, renders run on software GL. Engine A takes about 30–40 minutes for 51 s with 4 workers.
 - Use full absolute paths when naming files to the user; send finished videos with the file-send tool.
 - Commit and push to the session's working branch only.

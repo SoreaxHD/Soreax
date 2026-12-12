@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/$1"; W=${2:-4}
 [ -d node_modules ] || npm install --silent
-N=$(python3 -c "import subprocess,math;d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','mix.m4a']));print(math.ceil(d*30))")
+N=$(ffprobe -v error -show_entries format=duration -of csv=p=0 mix.m4a | awk '{ n = $1 * 30; print (n == int(n)) ? n : int(n) + 1 }')
 echo "$1: $N frames, $W workers"
 rm -rf frames caps && mkdir frames caps
 q=$(( (N+W-1)/W ))

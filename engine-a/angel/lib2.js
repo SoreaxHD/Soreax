@@ -66,25 +66,25 @@ export function makeTears(scene, ch, color = '#5ab8ff') { const m = S_(color, 0.
   return (u) => t.forEach((d, i) => { const k = (u * 1.4 + i * 0.5) % 1; d.position.y = 0.55 - k * 0.6; d.visible = k < 0.9; }); }
 
 // ---------- characters ----------
-export function addLifeJacket(ch) { const m = S_('#ff7a1a', 0.5); const g = new THREE.Group(); ch.body.add(g);
+export function addLifeJacket(ch) { const m = S_('#ff7a1a', 0.5); const g = new THREE.Group(); (ch.torsoSlot || ch.body).add(g);
   mesh(RBX(2.12, 1.75, 1.16, 0.12), m, 0, 3.08, 0, g); for (const x of [-0.45, 0.45]) mesh(RBX(0.18, 1.6, 1.2, 0.04), S_('#202020', 0.4), x, 3.1, 0, g); mesh(RBX(2.16, 0.16, 1.2, 0.04), S_('#202020', 0.4), 0, 2.6, 0, g);
   for (const x of [-0.75, 0.75]) mesh(RBX(0.5, 0.25, 1.18, 0.05), m, x, 4.0, 0, g); return g; }
-export function addSash(ch, color = '#d32f2f') { const s = mesh(RBX(0.36, 2.6, 1.12, 0.04), S_(color, 0.45), 0, 3, 0, ch.body); s.rotation.z = 0.75; const m = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 16), S_('#f5c542', 0.3, { metalness: 0.5 }), -0.35, 3.25, 0.6, ch.body); m.rotation.x = Math.PI / 2; return s; }
-export function addCap(ch, color = '#1a237e', badge = '#f5c542') { const g = new THREE.Group(); ch.head.add(g); mesh(RBX(1.46, 0.45, 1.4, 0.15), S_(color, 0.5), 0, 1.33, 0, g); mesh(RBX(1.3, 0.08, 0.6, 0.03), S_('#111', 0.4), 0, 1.13, 0.8, g); mesh(RBX(0.3, 0.3, 0.06, 0.05), S_(badge, 0.3), 0, 1.33, 0.71, g); return g; }
-export function addHelmet(ch, color = '#f5c542') { const g = new THREE.Group(); ch.head.add(g); const d = mesh(new THREE.SphereGeometry(0.85, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), S_(color, 0.3), 0, 1.15, 0, g); d.scale.set(1.0, 0.7, 1.05); const b = mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.08, 24), S_(color, 0.3), 0, 1.15, -0.1, g); b.scale.z = 1.15; return g; }
-export function makeAngel(o = {}) { const ch = makeChar({ skin: '#fff1dc', shirt: '#ffffff', accent: '#ffe9a8', pants: '#f4f4f4', jeans: false, shoes: '#ffffff', shoeAccent: '#ffe9a8', hair: '#fff0b8', hairStyle: o.hairStyle || 'short', expr: 'smile', ...o });
-  const mats = new Set(); ch.root.traverse(m => { if (m.material && m.material.isMeshStandardMaterial) mats.add(m.material); });
+export function addSash(ch, color = '#d32f2f') { const s = mesh(RBX(0.36, 2.6, 1.12, 0.04), S_(color, 0.45), 0, 3, 0, (ch.torsoSlot || ch.body)); s.rotation.z = 0.75; const m = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 16), S_('#f5c542', 0.3, { metalness: 0.5 }), -0.35, 3.25, 0.6, (ch.torsoSlot || ch.body)); m.rotation.x = Math.PI / 2; return s; }
+export function addCap(ch, color = '#1a237e', badge = '#f5c542') { const g = new THREE.Group(); (ch.headSlot || ch.head).add(g); mesh(RBX(1.46, 0.45, 1.4, 0.15), S_(color, 0.5), 0, 1.33, 0, g); mesh(RBX(1.3, 0.08, 0.6, 0.03), S_('#111', 0.4), 0, 1.13, 0.8, g); mesh(RBX(0.3, 0.3, 0.06, 0.05), S_(badge, 0.3), 0, 1.33, 0.71, g); return g; }
+export function addHelmet(ch, color = '#f5c542') { const g = new THREE.Group(); (ch.headSlot || ch.head).add(g); const d = mesh(new THREE.SphereGeometry(0.85, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), S_(color, 0.3), 0, 1.15, 0, g); d.scale.set(1.0, 0.7, 1.05); const b = mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.08, 24), S_(color, 0.3), 0, 1.15, -0.1, g); b.scale.z = 1.15; return g; }
+export function makeAngel(o = {}) { const ch = makeChar({ model: 'auto', skin: '#fff1dc', shirt: '#ffffff', accent: '#ffe9a8', pants: '#f4f4f4', jeans: false, shoes: '#ffffff', shoeAccent: '#ffe9a8', hair: '#fff0b8', hairStyle: o.hairStyle || 'short', expr: 'smile', ...o });
+  const mats = new Set(); ch.root.traverse(m => { if (m.material) for (const x of [].concat(m.material)) if (x.isMeshStandardMaterial) mats.add(x); });
   const wm = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4d6', emissiveIntensity: 0.5, side: THREE.DoubleSide, transparent: true, roughness: 0.6 }); mats.add(wm);
-  for (const sx of [-1, 1]) { const wg = new THREE.Group(); wg.position.set(sx * 0.4, 3.7, -0.55); ch.body.add(wg); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(1.2, 1.6, 2.6, 1.6, 3.0, 0.6); sh.bezierCurveTo(2.4, 0.2, 2.6, -0.4, 2.0, -0.8); sh.bezierCurveTo(1.4, -0.6, 1.4, -1.6, 0.6, -1.9); sh.lineTo(0, 0);
+  for (const sx of [-1, 1]) { const wg = new THREE.Group(); wg.position.set(sx * 0.4, 3.7, -0.55); (ch.torsoSlot || ch.body).add(wg); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(1.2, 1.6, 2.6, 1.6, 3.0, 0.6); sh.bezierCurveTo(2.4, 0.2, 2.6, -0.4, 2.0, -0.8); sh.bezierCurveTo(1.4, -0.6, 1.4, -1.6, 0.6, -1.9); sh.lineTo(0, 0);
     const w = new THREE.Mesh(new THREE.ShapeGeometry(sh, 16), wm); w.scale.x = sx; w.rotation.y = sx * 0.5; wg.add(w); wg.userData.sx = sx; (ch.wings ||= []).push(wg); }
-  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.07, 10, 32), new THREE.MeshBasicMaterial({ color: '#ffe066', transparent: true })); halo.rotation.x = Math.PI / 2; halo.position.set(0, 1.95, 0); ch.head.add(halo); mats.add(halo.material);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.07, 10, 32), new THREE.MeshBasicMaterial({ color: '#ffe066', transparent: true })); halo.rotation.x = Math.PI / 2; halo.position.set(0, 1.95, 0); (ch.headSlot || ch.head).add(halo); mats.add(halo.material);
   mats.forEach(m => { m.transparent = true; m.userData.keep = true; if (m.isMeshStandardMaterial) { m.emissive = new THREE.Color('#fff3d0'); m.emissiveIntensity = 0.3; } });
   ch.faceMat.transparent = true; mats.add(ch.faceMat);
   ch.setOpacity = (o2) => { mats.forEach(m => { m.opacity = o2; m.depthWrite = o2 > 0.95; }); ch.root.visible = o2 > 0.01; };
   ch.flap = (t) => ch.wings.forEach(wg => { wg.rotation.y = wg.userData.sx * (0.2 + Math.sin(t * 5) * 0.25); });
   ch.setOpacity(1); return ch; }
-export function randomPerson(seed) { const r = rng(seed); const pick = a => a[(r() * a.length) | 0];
-  return { shirt: pick(['#e53935', '#1e88e5', '#fdd835', '#43a047', '#8e24aa', '#fb8c00', '#00acc1', '#f06292', '#ffffff', '#6d4c41']), pattern: pick([null, null, 'stripes', 'hoodie', 'buttons']), accent: pick(['#ffffff', '#ffd54f', '#212121']),
+export function randomPerson(seed) { const r = rng(seed); const pick = a => a[(r() * a.length) | 0]; // model: 'auto' = on the LoopKid model with these colours
+  return { model: 'auto', shirt: pick(['#e53935', '#1e88e5', '#fdd835', '#43a047', '#8e24aa', '#fb8c00', '#00acc1', '#f06292', '#ffffff', '#6d4c41']), pattern: pick([null, null, 'stripes', 'hoodie', 'buttons']), accent: pick(['#ffffff', '#ffd54f', '#212121']),
     pants: pick(['#2d3e66', '#212121', '#5d4037', '#9ec3e6', '#455a64']), jeans: r() < 0.5, hair: pick(['#3b2414', '#141414', '#e0a96d', '#7b3f1d', '#f2c14e', '#5d4037']), hairStyle: pick(['short', 'curly', 'spiky', 'long', 'bob', 'dad']),
     skin: pick(['#f0c29b', '#e2b088', '#8a5636', '#d49c6c', '#f6d2b0', '#b67b52']), kid: r() < 0.3, expr: pick(['smile', 'happy', 'neutral', 'smile']) }; }
 

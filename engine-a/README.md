@@ -9,7 +9,7 @@ Each episode is a self-contained folder: the engine files plus that episode's sh
 | Folder | Episode | Characters |
 |---|---|---|
 | `radio/` | Radio (episode 1) | LoopKid model + restyled cast (current standard) |
-| `angel/` | Schutzengel (episode 2) | still the old block characters: port the model cast before remaking it |
+| `angel/` | Schutzengel (episode 2) | LoopKid model + own cast (dad, mom, man, officer, mayor, girl); crowds and angels on `model: 'auto'` |
 
 ## Files in an episode
 - `lib.js`: sets, props, block characters (`makeChar`), animation helpers (`walk`, `idle`, `life`).
@@ -41,3 +41,14 @@ About 30–40 minutes for a 51 s episode on 4 CPUs. To check shots first:
 Copy `radio/` to a new folder, then replace `shots.js` (scenes), `words.json` (align the new narration),
 `timemap.json` (`[[0,0],[1,1]]` when the scenes are timed on the same recording as `words.json`; `words.json` is measured on the unsped voice, `SPEED` in `main.js` converts), `script.txt` and `mix.m4a`.
 Keep `model.js` and the `model:` cast entries so LoopKid and the varied cast stay.
+
+## On the user's Windows PC
+Node.js, ffmpeg (winget) and Playwright's Chromium (`npm install` in the episode folder, then `npx playwright install
+chromium`) are installed. Run `render.sh` from Git Bash with Node and ffmpeg on the PATH, e.g.
+`PATH="/c/Program Files/nodejs:$PATH" ./render.sh angel 6`. A still takes 1–5 s here.
+
+## Model cast extras (angel/model.js)
+- `model: 'auto'` builds a look from the character's own colours (`autoStyle`): crowds, angels, passers-by.
+- Model characters carry `headSlot` (block-head space on the head bone) and `torsoSlot` (block-torso space on the
+  body): caps, helmets, halos, life jackets, sashes and wings made for the block rig go there.
+- `LK_Shirt_White` colours the collar and the sleeves, so keep it close to the shirt colour.

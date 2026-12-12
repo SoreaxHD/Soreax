@@ -1,4 +1,6 @@
 import { THREE, ALL_CHARS, life } from './lib.js';
+import { loadModel } from './model.js';
+await loadModel('LoopKid.fbx');
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { SHOTS, W, H, DURATION } from './shots.js';
 import { caption, vignette } from './scribble.js';
@@ -48,6 +50,7 @@ window.renderFrame = async (T, fmt = 'image/jpeg') => {
   for (const ch of cur.chars) ch.pose();
   cur.update(lt, t);
   for (const ch of cur.chars) life(ch, t);
+  for (const ch of cur.chars) if (ch.apply) ch.apply();
   // gentle handheld camera drift, like a cinematic AI render
   const c = cur.cam; const hs = (f, p) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 1.7 + p * 2) * 0.4;
   c.rotateX(hs(0.9, 1) * 0.004); c.rotateY(hs(0.7, 4) * 0.005); c.rotateZ(hs(0.5, 7) * 0.006); c.updateMatrixWorld();

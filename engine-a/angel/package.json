@@ -11,5 +11,8 @@
   "license": "ISC",
   "dependencies": {
     "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
   }
 }

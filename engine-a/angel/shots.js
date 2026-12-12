@@ -7,14 +7,14 @@ const { skySphere, SKY_DAY, SKY_NIGHT, SKY_DAWN, SKY_GOLD, makeWater, ripples, m
 
 export const W = 1080, H = 1920;
 
-// ---------- cast (fixed outfits) ----------
-const KID = { shirt: '#9be020', pattern: null, accent: '#ffffff', pants: '#1c1c1c', jeans: false, shoes: '#151515', shoeAccent: '#151515', hair: '#a6e22a', hairStyle: 'aviator', faceStyle: 'av', sole: '#3a3a3a', expr: 'grin', skin: '#f7b96b', kid: true };
-const DAD = { shirt: '#3d5a80', pattern: 'buttons', accent: '#dfe7f0', pants: '#5d4037', jeans: false, hair: '#5d4037', hairStyle: 'dad', skin: '#f0c29b' };
-const MOM = { shirt: '#f06292', pattern: 'buttons', accent: '#ffe0ec', pants: '#9ec3e6', hair: '#7b3f1d', hairStyle: 'bob', skin: '#efc39d' };
-const MAN = { shirt: '#fb8c00', pattern: 'hoodie', accent: '#ffe0b2', pants: '#2d3e66', hair: '#141414', hairStyle: 'short', skin: '#8a5636' };
-const OFFICER = { shirt: '#1a237e', pattern: 'buttons', accent: '#f5c542', pants: '#1a237e', jeans: false, hair: '#3b2414', hairStyle: 'short', skin: '#d49c6c' };
-const MAYOR = { shirt: '#161616', pattern: 'buttons', accent: '#ffffff', pants: '#161616', jeans: false, hair: '#9e9e9e', hairStyle: 'dad', skin: '#e2b088' };
-const GIRL = { shirt: '#ffd54f', pattern: 'stripes', accent: '#ff7043', pants: '#5e35b1', hair: '#e0a96d', hairStyle: 'long', skin: '#f6d2b0', kid: true };
+// ---------- cast: LoopKid's Roblox model, every side character its own look (STYLES in model.js) ----------
+const KID = { model: 'loopkid', shirt: '#9be020', pattern: null, accent: '#ffffff', pants: '#1c1c1c', jeans: false, shoes: '#151515', shoeAccent: '#151515', hair: '#a6e22a', hairStyle: 'aviator', faceStyle: 'av', sole: '#3a3a3a', expr: 'grin', skin: '#f7b96b', kid: true };
+const DAD = { model: 'dad', shirt: '#3d5a80', pattern: 'buttons', accent: '#dfe7f0', pants: '#5d4037', jeans: false, hair: '#5d4037', hairStyle: 'dad', skin: '#f0c29b' };
+const MOM = { model: 'mom', shirt: '#f06292', pattern: 'buttons', accent: '#ffe0ec', pants: '#9ec3e6', hair: '#7b3f1d', hairStyle: 'bob', skin: '#efc39d' };
+const MAN = { model: 'man', shirt: '#fb8c00', pattern: 'hoodie', accent: '#ffe0b2', pants: '#2d3e66', hair: '#141414', hairStyle: 'curly', skin: '#8a5636' };
+const OFFICER = { model: 'officer', shirt: '#1a237e', pattern: 'buttons', accent: '#f5c542', pants: '#1a237e', jeans: false, hair: '#3b2414', hairStyle: 'short', skin: '#d49c6c' };
+const MAYOR = { model: 'mayor', shirt: '#161616', pattern: 'buttons', accent: '#ffffff', pants: '#161616', jeans: false, hair: '#9e9e9e', hairStyle: 'short', skin: '#e2b088' };
+const GIRL = { model: 'girl', shirt: '#ffd54f', pattern: 'stripes', accent: '#ff7043', pants: '#5e35b1', hair: '#e0a96d', hairStyle: 'long', skin: '#f6d2b0', kid: true };
 
 // ---------- helpers ----------
 function camera(fov = 55) { return new THREE.PerspectiveCamera(fov, W / H, 0.1, 1200); }
@@ -320,7 +320,7 @@ export const SHOTS = [
     const scene = new THREE.Scene(); skySphere(scene, SKY_GOLD); goldLights(scene); const mud = plane(400, 400, new THREE.MeshStandardMaterial({ map: mudTex([40, 40]) }), 0, 0, -60, scene); mud.rotation.x = -Math.PI / 2; grassLand(scene, 0, 60, 600, 80, 1.2, '#5c9a42');
     const C = bigChurch(scene, 0, CH_Z, 0); 
     const r = rng(12); for (let i = 0; i < 24; i++) { const x0 = -11 + i * 0.95 + (r() - 0.5) * 0.5; const fp = makeFootprints([[x0, 0, -18 - r() * 3], [x0 + (r() - 0.5) * 1.5, 0, -6], [x0 * 0.8 + (r() - 0.5) * 1.5, 0, 6], [x0 * 0.55 + 1.5, 0, 19.5]], 1.05 + r() * 0.15); scene.add(fp); }
-    const angels = []; [[-4.3, 23], [4.3, 23], [-8.7, 28], [0, 28], [8.7, 28], [-4.4, 33], [4.4, 33]].forEach(([x, z], i) => { const a = makeAngel({ hairStyle: ['short', 'long', 'curly'][i % 3] }); a.root.scale.setScalar(1.35); a.root.traverse(m => { if (m.material?.isMeshStandardMaterial) m.material.emissiveIntensity = 0.08; }); place(a.root, x, 1.2, z, Math.PI); scene.add(a.root); angels.push(a); });
+    const angels = []; [[-4.3, 23], [4.3, 23], [-8.7, 28], [0, 28], [8.7, 28], [-4.4, 33], [4.4, 33]].forEach(([x, z], i) => { const a = makeAngel({ hairStyle: ['short', 'long', 'curly'][i % 3] }); a.root.scale.setScalar(1.35); a.root.traverse(m => { if (m.material) for (const x of [].concat(m.material)) if (x.isMeshStandardMaterial) x.emissiveIntensity = 0.08; }); place(a.root, x, 1.2, z, Math.PI); scene.add(a.root); angels.push(a); });
     const sp = makeSparkles(scene, 0, 6.2, 27, 30, 9); const k = ch(KID, 5.2, 1.2, 19.5, Math.PI * 1.2, scene, { expr: 'grin' });
     const c = camera(62);
     return { scene, cam: c, update(lt) { angels.forEach((a, i) => { a.setOpacity(0.82 * clamp((lt - 0.6 - i * 0.08) / 0.8)); a.flap(lt + i); a.root.rotation.y = Math.PI + Math.sin(i) * 0.2; }); sp(lt, clamp((lt - 0.8) * 2)); if (lt > 1.8) k.setExpr('happy');

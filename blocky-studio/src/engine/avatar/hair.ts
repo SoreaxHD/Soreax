@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "aviator";
+export type HairStyle = "messy" | "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "aviator";
 
 const cap = (r: number, h: number, seg = 9) => {
   // dome covering the top of the head (hats)
@@ -119,6 +119,19 @@ const spikeAt = (grp: THREE.Group, mat: THREE.Material, geo: THREE.BufferGeometr
   grp.add(m);
 };
 
+/** a flat pointed lock of hair: its base on the shell at p, hanging along `dir`, its flat side facing `out` */
+const lockAt = (grp: THREE.Group, mat: THREE.Material, geo: THREE.BufferGeometry, p: THREE.Vector3, dir: THREE.Vector3, out: THREE.Vector3, len: number, wid = 1, sink = 0.07) => {
+  const y = dir.clone().normalize();
+  const z = out.clone().addScaledVector(y, -out.dot(y)).normalize();
+  const x = new THREE.Vector3().crossVectors(y, z);
+  const m = new THREE.Mesh(geo, mat);
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  m.scale.set(wid, len, 1);
+  m.position.copy(p).addScaledVector(y, len / 2 - sink);
+  m.castShadow = true;
+  grp.add(m);
+};
+
 export const buildHair = (style: HairStyle, color: string) => {
   const grp = new THREE.Group();
   if (style === "bald") return grp;
@@ -130,6 +143,49 @@ export const buildHair = (style: HairStyle, color: string) => {
   const cone = new THREE.ConeGeometry(0.17, 1, 12);
   const sh = (o: ShellOpts, m: THREE.Material = hair) => add(grp, shell(o), m, [0, 0, 0]);
   switch (style) {
+    case "messy": { // thick, messy hair: long pointed locks falling over the forehead and eyes, ragged at the sides and back, one stray curl on top
+      const g = (x: number, w: number) => Math.exp(-(x * x) / (w * w));
+      const line = keys([[0, 0.98], [1.0, 0.9], [1.4, 0.62], [Math.PI, 0.5]]);
+      sh({ off: 0.05, lip: 0.08, line: (th) => line(th) - locks(th, 26, 0.07), bulge: (_th, y) => 0.07 * g(y - 1.16, 0.16) });
+      const lock = new THREE.ConeGeometry(0.15, 1, 10);
+      lock.scale(1, 1, 0.42);
+      const down = new THREE.Vector3(0, -1, 0);
+      let k = 0;
+      // the fringe: a curtain of locks over the forehead, the middle ones longest
+      for (let i = 0; i < 11; i++, k++) {
+        const th = -1.05 + (i / 10) * 2.1, { p, n } = onShell(0.07, th, 1.1 + hash(k) * 0.04);
+        const dir = down.clone().addScaledVector(n, 0.32).add(new THREE.Vector3(Math.sin(th) * 0.25 + (hash(k + 7) - 0.5) * 0.35, 0, 0));
+        lockAt(grp, hair, lock, p, dir, n, 0.36 + 0.1 * g(th, 0.6) + hash(k + 3) * 0.06, 1.05);
+      }
+      // a second, shorter layer between them so no gaps show
+      for (let i = 0; i < 10; i++, k++) {
+        const th = -0.95 + ((i + 0.5) / 10) * 1.9, { p, n } = onShell(0.09, th, 1.16);
+        lockAt(grp, hair, lock, p, down.clone().addScaledVector(n, 0.5), n, 0.34 + hash(k) * 0.08, 1.1);
+      }
+      // sides and back: locks hanging down, flicking outward
+      for (let i = 0; i < 18; i++, k++) {
+        const th = (i % 2 ? 1 : -1) * (1.35 + (Math.floor(i / 2) / 8) * (Math.PI - 1.35)), y = line(th) + 0.22;
+        const { p, n } = onShell(0.07, th, y);
+        lockAt(grp, hair, lock, p, down.clone().addScaledVector(n, 0.45), n, 0.36 + hash(k) * 0.12, 1.15);
+      }
+      // the crown: short locks sticking out and back
+      for (let i = 0; i < 9; i++, k++) {
+        const th = -Math.PI + ((i + 0.5) / 9) * Math.PI * 2, { p, n } = onShell(0.07, th, 1.2);
+        if (Math.abs(th) < 1.4) continue;
+        lockAt(grp, hair, lock, p, n.clone().multiplyScalar(0.4).add(new THREE.Vector3(0, -0.25, -1)), new THREE.Vector3(0, 1, 0), 0.32 + hash(k) * 0.1, 1.1);
+      }
+      // the top: overlapping locks swept back over the crown so it is not a smooth bowl
+      for (const [y, n0, len] of [[1.24, 7, 0.42], [1.17, 11, 0.4], [1.07, 13, 0.36]] as const) for (let i = 0; i < n0; i++, k++) {
+        const th = -Math.PI + ((i + 0.5 * (n0 % 2)) / n0) * Math.PI * 2;
+        if (y < 1.2 && Math.abs(th) < 0.8) continue;
+        const { p, n } = onShell(0.075, th + (hash(k) - 0.5) * 0.3, y);
+        const back = new THREE.Vector3(Math.sin(th) * 0.5, -0.45, -1).addScaledVector(n, 0.35);
+        lockAt(grp, hair, lock, p, back, n, len * (0.85 + hash(k + 2) * 0.3), 1.3, 0.09);
+      }
+      // the stray curl
+      add(grp, new THREE.TorusGeometry(0.11, 0.025, 6, 16, Math.PI * 1.3), hair, [0.05, 1.42, 0.05], [0, 0.4, 0.6]);
+      break;
+    }
     case "sidePart": { // neat short cut, parted on the right, the fringe swept up and across to the left; short sideburns
       const line = keys([[0, 1.0], [0.75, 0.97], [1.2, 0.78], [1.5, 0.66], [Math.PI, 0.5]]);
       const g = (x: number, w: number) => Math.exp(-(x * x) / (w * w));

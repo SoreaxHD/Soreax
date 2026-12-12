@@ -1,14 +1,290 @@
 {
-  "v1_blackwhite": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
-               "outfit": { "torso": { "kind": "vest", "color": "#1a1a1e", "shirt": "#eceef0", "tie": "#121214", "belt": "#0e0e10", "trim": "#cfcfd4" },
-                           "sleeves": { "color": "#e4e6ea", "lower": "#16161a", "split": 0.68, "band": "#202024" },
-                           "legs": { "color": "#262836", "band": "#111114", "lower": "#e8e8ec", "split": 0.68, "shoes": "#f4f4f6" } } },
-  "v2_greentie": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
-               "outfit": { "torso": { "kind": "vest", "color": "#1a1a1e", "shirt": "#eceef0", "tie": "#7cc41a", "belt": "#0e0e10", "trim": "#9be020" },
-                           "sleeves": { "color": "#e4e6ea", "lower": "#16161a", "split": 0.68, "band": "#7cc41a" },
-                           "legs": { "color": "#262836", "band": "#7cc41a", "lower": "#e8e8ec", "split": 0.68, "shoes": "#f4f4f6" } } },
-  "v3_greenvest": { "skin": "#f7b96b", "eyes": "ovals", "hair": { "style": "aviator", "color": "#a6e22a" },
-               "outfit": { "torso": { "kind": "vest", "color": "#2f6e25", "shirt": "#eceef0", "tie": "#121214", "belt": "#5a3a1c", "trim": "#ffa21a" },
-                           "sleeves": { "color": "#e4e6ea", "lower": "#2f6e25", "split": 0.68, "band": "#121214" },
-                           "legs": { "color": "#262836", "band": "#111114", "lower": "#e8e8ec", "split": 0.68, "shoes": "#f4f4f6" } } }
+  "v1_blackwhite": {
+    "skin": "#f7b96b",
+    "eyes": "ovals",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "v2_greentie": {
+    "skin": "#f7b96b",
+    "eyes": "ovals",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#7cc41a",
+        "belt": "#0e0e10",
+        "trim": "#9be020"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#7cc41a"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#7cc41a",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "v3_greenvest": {
+    "skin": "#f7b96b",
+    "eyes": "ovals",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#2f6e25",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#5a3a1c",
+        "trim": "#ffa21a"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#2f6e25",
+        "split": 0.68,
+        "band": "#121214"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "ref_full": {
+    "skin": "#f3f4f6",
+    "eyes": "shine",
+    "hair": {
+      "style": "messy",
+      "color": "#141418"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    },
+    "accessories": [
+      "halo",
+      "blindfold",
+      "katanas"
+    ]
+  },
+  "loopkid_acc": {
+    "skin": "#f3f4f6",
+    "eyes": "shine",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    },
+    "accessories": [
+      "halo",
+      "katanas"
+    ]
+  },
+  "eyes_a_ovals": {
+    "skin": "#f3f4f6",
+    "eyes": "ovals",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "eyes_b_shine": {
+    "skin": "#f3f4f6",
+    "eyes": "shine",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "eyes_c_small": {
+    "skin": "#f3f4f6",
+    "eyes": "small",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "eyes_d_round": {
+    "skin": "#f3f4f6",
+    "eyes": "round",
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  }
 }

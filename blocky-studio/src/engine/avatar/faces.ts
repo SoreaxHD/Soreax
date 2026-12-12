@@ -6,10 +6,10 @@ export type Brows = "none" | "angry" | "worried" | "oneArch";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy";
 export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
-export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number]; ovals?: boolean };
+export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number]; eyeStyle?: "ovals" | "shine" | "small" | "none" };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
 const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots"];
-export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "") + (o?.ovals ? "O" : "");
+export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "") + (o?.eyeStyle ? "E" + o.eyeStyle : "");
 
 export const EXPRESSIONS: Record<string, FaceSpec> = {
   neutralTalk: { eyes: "open", mouth: "smallD" }, // E01
@@ -51,11 +51,21 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   const line = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(P(x), P(y)) : g.moveTo(P(x), P(y)))); g.stroke(); };
 
   ex.forEach((cx, i) => {
+    if (opts.eyeStyle === "none") return; // eyes covered (blindfold): no eyes or brows drawn
     const side = i === 0 ? -1 : 1; // -1 = viewer's left eye
     switch (spec.eyes) {
       case "open":
-        if (opts.ovals) { // LoopKid: solid black tall ovals, no white (the mascot's eyes)
-          g.fillStyle = INK; g.beginPath(); g.ellipse(P(cx + lx * 0.5), P(ey + 0.01 + ly * 0.5), P(0.07), P(0.115), 0, 0, Math.PI * 2); g.fill();
+        if (opts.eyeStyle) { // solid black ovals, no white (LoopKid); "shine" adds highlights, "small" is the classic small pair
+          const big = opts.eyeStyle !== "small";
+          const ox = cx + lx * 0.5 - (big ? 0 : side * 0.035), oy = ey + (big ? 0.01 : 0.03) + ly * 0.5;
+          const rx = opts.eyeStyle === "shine" ? 0.078 : big ? 0.07 : 0.042, ry = opts.eyeStyle === "shine" ? 0.112 : big ? 0.115 : 0.07;
+          g.fillStyle = INK; g.beginPath(); g.ellipse(P(ox), P(oy), P(rx), P(ry), 0, 0, Math.PI * 2); g.fill();
+          if (opts.eyeStyle !== "ovals") {
+            g.fillStyle = "#fff";
+            g.beginPath(); g.ellipse(P(ox - rx * 0.32), P(oy - ry * 0.4), P(rx * 0.36), P(ry * 0.3), -0.3, 0, Math.PI * 2); g.fill();
+            if (big) { g.beginPath(); g.arc(P(ox + rx * 0.38), P(oy + ry * 0.42), P(rx * 0.17), 0, Math.PI * 2); g.fill(); }
+            g.fillStyle = INK;
+          }
           break;
         }
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();

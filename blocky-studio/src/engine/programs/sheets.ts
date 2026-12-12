@@ -31,6 +31,9 @@ programs.add("sheet.cast", (e, props) => {
     e.scene.add(a.root);
     avatars.push(a);
   });
+  // optional props.zoom > 1 moves the camera closer (for a sheet of one or two characters)
+  const zoom = typeof props.zoom === "number" ? props.zoom : 1;
+  if (zoom !== 1) { const t = new THREE.Vector3(0, 2.6, 0); e.camera.position.sub(t).divideScalar(zoom).add(t); e.camera.lookAt(t); }
   return (frame) => avatars.forEach((a) => (a.root.rotation.y = THREE.MathUtils.degToRad(frame * 12)));
 });
 

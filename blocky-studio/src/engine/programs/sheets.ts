@@ -52,6 +52,25 @@ programs.add("sheet.faces", (e, props) => {
   return () => {};
 });
 
+// sheet.heads — every character's head (hair and hats) from the front, three-quarter, side and back, one column each
+programs.add("sheet.heads", (e, props) => {
+  dayRig(e.scene, 30);
+  const cast = castOf(props), ids = Object.keys(cast).slice(0, 6), yaws = [0, 0.75, Math.PI / 2, Math.PI];
+  ids.forEach((id, c) => yaws.forEach((yaw, r) => {
+    const a = new Avatar(cast[id], "neutralTalk");
+    a.showOnlyHead();
+    a.root.position.set((c - (ids.length - 1) / 2) * 2.0, 6 - r * 2.0, 0);
+    a.root.rotation.y = yaw;
+    e.scene.add(a.root);
+  }));
+  const cy = 6 + 4.55 - 1.5 * 2.0;
+  e.camera.fov = 30;
+  e.camera.updateProjectionMatrix();
+  e.camera.position.set(0, cy + 0.8, 19);
+  e.camera.lookAt(0, cy, 0);
+  return () => {};
+});
+
 programs.add("sheet.clips", (e, props) => {
   dayRig(e.scene, 30);
   const cast = castOf(props), def = cast[Object.keys(cast)[0]], ids = clips.ids().filter((c) => c !== "rest");

@@ -1,7 +1,10 @@
 {
   "loopkid": {
     "skin": "#f3f4f6",
-    "eyes": "ovals",
+    "eyes": "shine",
+    "accessories": [
+      "katanas"
+    ],
     "hair": {
       "style": "aviator",
       "color": "#a6e22a"

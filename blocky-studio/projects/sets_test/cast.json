@@ -1,0 +1,122 @@
+{
+  "loopkid": {
+    "skin": "#f3f4f6",
+    "eyes": "shine",
+    "accessories": [
+      "katanas"
+    ],
+    "hair": {
+      "style": "aviator",
+      "color": "#a6e22a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "vest",
+        "color": "#1a1a1e",
+        "shirt": "#eceef0",
+        "tie": "#121214",
+        "belt": "#0e0e10",
+        "trim": "#cfcfd4"
+      },
+      "sleeves": {
+        "color": "#e4e6ea",
+        "lower": "#16161a",
+        "split": 0.68,
+        "band": "#202024"
+      },
+      "legs": {
+        "color": "#262836",
+        "band": "#111114",
+        "lower": "#e8e8ec",
+        "split": 0.68,
+        "shoes": "#f4f4f6"
+      }
+    }
+  },
+  "bro": {
+    "skin": "#f2c6a0",
+    "hair": {
+      "style": "spikyTop",
+      "color": "#f2c14e"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "stripes",
+        "color": "#2e7d32",
+        "color2": "#ffd54f",
+        "bands": 6
+      },
+      "sleeves": {
+        "color": "#2e7d32"
+      },
+      "legs": {
+        "color": "#4e342e",
+        "shoes": "#f2f0ee"
+      }
+    }
+  },
+  "dad": {
+    "skin": "#e2b088",
+    "hair": {
+      "style": "sidePart",
+      "color": "#5d4037"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "plain",
+        "color": "#78909c"
+      },
+      "sleeves": {
+        "color": "#78909c",
+        "cuff": "#37474f"
+      },
+      "legs": {
+        "color": "#263238",
+        "shoes": "#141826"
+      }
+    }
+  },
+  "mom": {
+    "skin": "#efc39d",
+    "hair": {
+      "style": "bob",
+      "color": "#7b3f1d"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "coat",
+        "color": "#f9c74f",
+        "trim": "#b06f00"
+      },
+      "sleeves": {
+        "color": "#f9c74f"
+      },
+      "legs": {
+        "color": "#9ec3e6",
+        "shoes": "#f2f0ee"
+      }
+    }
+  },
+  "neighbour": {
+    "skin": "#8a5636",
+    "hair": {
+      "style": "curly",
+      "color": "#141414"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "varsity",
+        "color": "#5e35b1",
+        "strip": "#d1c4e9",
+        "trim": "#d1c4e9"
+      },
+      "sleeves": {
+        "color": "#5e35b1"
+      },
+      "legs": {
+        "color": "#212121",
+        "shoes": "#f2f0ee"
+      }
+    }
+  }
+}

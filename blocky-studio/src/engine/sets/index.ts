@@ -10,6 +10,9 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildBedroom, BEDROOM_DEFAULTS, type BedroomParams } from "./bedroom";
+import { buildArcade, ARCADE_DEFAULTS, type ArcadeParams } from "./arcade";
+import { buildArcadeFront, ARCADE_FRONT_DEFAULTS, type ArcadeFrontParams } from "./arcadeFront";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -50,3 +53,9 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+sets.add("bedroom", (scene, p) => buildBedroom(scene, { ...BEDROOM_DEFAULTS, ...(p as Partial<BedroomParams>) }));
+sets.add("arcade", (scene, p, seed) => {
+  const q = p as Partial<ArcadeParams>;
+  return buildArcade(scene, { ...ARCADE_DEFAULTS, ...q, claw: { ...ARCADE_DEFAULTS.claw, ...q.claw }, candles: { ...ARCADE_DEFAULTS.candles, ...q.candles } }, seed);
+});
+sets.add("arcadeFront", (scene, p, seed) => buildArcadeFront(scene, { ...ARCADE_FRONT_DEFAULTS, ...(p as Partial<ArcadeFrontParams>) }, seed));

@@ -47,3 +47,14 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+
+## Synthesised in the studio (`scripts/synth_story_sfx.py sfx`)
+| Sound | Length | What it is | Where to use it |
+|---|---|---|---|
+| `knock` | 0.3 s | one knock on a wooden cabinet | a single knock |
+| `knock3` | 0.8 s | three knocks | a knock pattern |
+| `knock2` | 0.5 s | two knocks | a knock pattern |
+| `knock_back` | 1.7 s | muffled three plus two knocks from inside | something answering from behind a wall |
+| `radio_on` | 0.6 s | switch click with a burst of static | turning on a radio or TV |
+| `radio_static` | 3.0 s | crackling radio static (background layer, give it `dur`) | under a radio voice, keep it -12 dB or lower |
+| `door_swish` | 1.1 s | soft air swell | a door swinging open |

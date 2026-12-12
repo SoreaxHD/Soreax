@@ -50,8 +50,9 @@ export const buildBlindfold = () => {
   return grp;
 };
 
-/** one sheathed sword lying along +z: wrapped grip forward (z > 0), guard at z = 0, a curved scabbard behind */
-const sword = () => {
+/** one sword lying along +z: wrapped grip forward (z > 0), guard at z = 0; behind it a curved scabbard, or with
+ *  `drawn` a slightly curved steel blade with a pale edge */
+const sword = (drawn = false) => {
   const grp = new THREE.Group();
   const black = new THREE.MeshStandardMaterial({ color: "#121214", roughness: 0.45 });
   const grip = new THREE.MeshStandardMaterial({ color: "#1b1b1e", roughness: 0.8 });
@@ -66,10 +67,36 @@ const sword = () => {
     const b = mesh(dia, white, [0, 0.099, z], [Math.PI / 2, 0, Math.PI / 4]); grp.add(b);
   }
   grp.add(mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 20), black, [0, 0, 0.05], [Math.PI / 2, 0, 0])); // guard
+  if (drawn) {
+    // blade: a flat strip swept along a gentle curve (back edge up), narrowing to a point
+    const steel = new THREE.MeshStandardMaterial({ color: "#d5dae2", roughness: 0.25, metalness: 0.35, side: THREE.DoubleSide });
+    const edge = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.2, metalness: 0.2, side: THREE.DoubleSide });
+    const L = 2.6, N = 32, pos: number[] = [], idx: number[] = [], epos: number[] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, z = -0.03 - t * L, bend = 0.22 * t * t; // curves up toward the tip
+      const w = t < 0.92 ? 0.16 : 0.16 * (1 - (t - 0.92) / 0.08); // width tapers to the tip
+      pos.push(0, bend + w * 0.5, z, 0, bend - w * 0.5, z);
+      epos.push(0, bend - w * 0.5, z, 0, bend - w * 0.5 + Math.min(w, 0.045), z);
+      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const strip = (p: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+    const blade = mesh(strip(pos), steel); blade.scale.x = 1;
+    grp.add(blade);
+    const e = mesh(strip(epos), edge, [0.004, 0, 0]); grp.add(e);
+    const spine = mesh(new THREE.BoxGeometry(0.03, 0.03, 0.4), steel, [0, 0.06, -0.2]); grp.add(spine); // thick base near the guard
+    return grp;
+  }
   const path = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.04, -1.1), new THREE.Vector3(0, -0.24, -2.1));
   grp.add(mesh(new THREE.TubeGeometry(path, 24, 0.11, 12, false), black));
   grp.add(mesh(new THREE.SphereGeometry(0.11, 12, 8), black, [0, -0.24, -2.1]));
   return grp;
+};
+
+/** one drawn katana held at the grip: origin in the middle of the grip, blade pointing along -z */
+export const buildDrawnKatana = () => {
+  const s = sword(true);
+  s.position.z = -0.47; // grip centre at the origin
+  return new THREE.Group().add(s);
 };
 
 /** two swords stacked at the left hip, grips forward and up, scabbards sweeping back and down */

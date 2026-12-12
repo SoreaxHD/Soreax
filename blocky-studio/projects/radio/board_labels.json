@@ -5,8 +5,8 @@
   "t": 0,
   "dur": 0.7,
   "line": "In this town,",
-  "look": "DAY_SUN",
-  "set": "fireStreet",
+  "look": "SUBURB_DAY",
+  "set": "suburb",
   "camera": "very wide, push-in 8 %"
  },
  {
@@ -35,8 +35,8 @@
   "t": 2.83,
   "dur": 1.23,
   "line": "Most people use it to figure out who they'll",
-  "look": "DAY_SUN",
-  "set": "fireStreet",
+  "look": "SUBURB_DAY",
+  "set": "suburb",
   "camera": "wide, push-in 10 %"
  },
  {
@@ -45,8 +45,8 @@
   "t": 4.07,
   "dur": 0.87,
   "line": "spend the day with.",
-  "look": "DAY_SUN",
-  "set": "fireStreet",
+  "look": "SUBURB_DAY",
+  "set": "suburb",
   "camera": "medium, push-in 10 %"
  },
  {
@@ -65,8 +65,8 @@
   "t": 6.53,
   "dur": 1.1,
   "line": "he met my mom.",
-  "look": "DAY_SUN",
-  "set": "fireStreet",
+  "look": "SUBURB_DAY",
+  "set": "suburb",
   "camera": "medium, push-in 12 %"
  },
  {
@@ -155,8 +155,8 @@
   "t": 17.43,
   "dur": 0.87,
   "line": "The next morning,",
-  "look": "DAY_SUN",
-  "set": "fireStreet",
+  "look": "SUBURB_DAY",
+  "set": "suburb",
   "camera": "wide, pull-back x1.5, pan/whip"
  },
  {

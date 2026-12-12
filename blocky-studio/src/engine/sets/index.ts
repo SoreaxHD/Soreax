@@ -13,6 +13,7 @@ import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildBedroom, BEDROOM_DEFAULTS, type BedroomParams } from "./bedroom";
 import { buildArcade, ARCADE_DEFAULTS, type ArcadeParams } from "./arcade";
 import { buildArcadeFront, ARCADE_FRONT_DEFAULTS, type ArcadeFrontParams } from "./arcadeFront";
+import { buildSuburb, SUBURB_DEFAULTS, type SuburbParams } from "./suburb";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -59,3 +60,4 @@ sets.add("arcade", (scene, p, seed) => {
   return buildArcade(scene, { ...ARCADE_DEFAULTS, ...q, claw: { ...ARCADE_DEFAULTS.claw, ...q.claw }, candles: { ...ARCADE_DEFAULTS.candles, ...q.candles } }, seed);
 });
 sets.add("arcadeFront", (scene, p, seed) => buildArcadeFront(scene, { ...ARCADE_FRONT_DEFAULTS, ...(p as Partial<ArcadeFrontParams>) }, seed));
+sets.add("suburb", (scene, p) => buildSuburb(scene, { ...SUBURB_DEFAULTS, ...(p as Partial<SuburbParams>) }));

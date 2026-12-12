@@ -7,20 +7,8 @@
   {
    "id": "town",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DAY_SUN",
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0
-    }
-   },
-   "lookOverrides": {
-    "fog": {
-     "color": "#c4d2ec",
-     "density": 0.0028
-    }
-   },
+   "set": "suburb",
+   "look": "SUBURB_DAY",
    "actors": [
     {
      "character": "mom",
@@ -224,20 +212,8 @@
   {
    "id": "people",
    "cue": 12,
-   "set": "fireStreet",
-   "look": "DAY_SUN",
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0
-    }
-   },
-   "lookOverrides": {
-    "fog": {
-     "color": "#c4d2ec",
-     "density": 0.0028
-    }
-   },
+   "set": "suburb",
+   "look": "SUBURB_DAY",
    "actors": [
     {
      "character": "neighbour",
@@ -328,20 +304,8 @@
   {
    "id": "meet",
    "cue": 21,
-   "set": "fireStreet",
-   "look": "DAY_SUN",
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0
-    }
-   },
-   "lookOverrides": {
-    "fog": {
-     "color": "#c4d2ec",
-     "density": 0.0028
-    }
-   },
+   "set": "suburb",
+   "look": "SUBURB_DAY",
    "actors": [
     {
      "character": "neighbour",
@@ -497,20 +461,8 @@
   {
    "id": "dad_mom",
    "cue": 34,
-   "set": "fireStreet",
-   "look": "DAY_SUN",
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0
-    }
-   },
-   "lookOverrides": {
-    "fog": {
-     "color": "#c4d2ec",
-     "density": 0.0028
-    }
-   },
+   "set": "suburb",
+   "look": "SUBURB_DAY",
    "actors": [
     {
      "character": "dad",
@@ -1104,20 +1056,8 @@
   {
    "id": "morning",
    "cue": 79,
-   "set": "fireStreet",
-   "look": "DAY_SUN",
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0
-    }
-   },
-   "lookOverrides": {
-    "fog": {
-     "color": "#c4d2ec",
-     "density": 0.0028
-    }
-   },
+   "set": "suburb",
+   "look": "SUBURB_DAY",
    "actors": [
     {
      "character": "bro",

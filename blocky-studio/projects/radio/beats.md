@@ -4,13 +4,13 @@
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0.00 | 0.70 | In this town, | fireStreet | DAY_SUN | mom [neutralTalk]; neighbour [neutralTalk] | 9 fire crowd | very wide, push-in 8 % | whoosh |
+| 1 | 0.00 | 0.70 | In this town, | suburb | SUBURB_DAY | mom [neutralTalk]; neighbour [neutralTalk] | 9 fire crowd | very wide, push-in 8 % | whoosh |
 | 2 | 0.70 | 1.27 | the radio plays the one song | bedroom | BEDROOM_NIGHT | — | — | close-up, push-in 18 % | — |
 | 3 | 1.97 | 0.87 | you'll hear tomorrow. | bedroom | BEDROOM_NIGHT | loopkid [happyArcs] | — | close-up, push-in 10 % | — |
-| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | fireStreet | DAY_SUN | neighbour [smug]; bro [neutralTalk] | 6 fire crowd | wide, push-in 10 % | — |
-| 5 | 4.07 | 0.87 | spend the day with. | fireStreet | DAY_SUN | neighbour [bigHappy] (wave); mom [laugh] (wave) | — | medium, push-in 10 % | — |
+| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | suburb | SUBURB_DAY | neighbour [smug]; bro [neutralTalk] | 6 fire crowd | wide, push-in 10 % | — |
+| 5 | 4.07 | 0.87 | spend the day with. | suburb | SUBURB_DAY | neighbour [bigHappy] (wave); mom [laugh] (wave) | — | medium, push-in 10 % | — |
 | 6 | 4.93 | 1.60 | My dad heard his wedding song the night before | bedroom | BEDROOM_NIGHT | dad [neutralTalk → happyArcs] | — | close-up, push-in 12 % | — |
-| 7 | 6.53 | 1.10 | he met my mom. | fireStreet | DAY_SUN | dad [bigHappy]; mom [happyArcs] | — | medium, push-in 12 % | — |
+| 7 | 6.53 | 1.10 | he met my mom. | suburb | SUBURB_DAY | dad [bigHappy]; mom [happyArcs] | — | medium, push-in 12 % | — |
 | 8 | 7.63 | 0.67 | Last Friday, | bedroom | BEDROOM_NIGHT | loopkid [neutralTalk] (walk) | — | medium | — |
 | 9 | 8.30 | 0.93 | I turned on my radio | bedroom | BEDROOM_NIGHT | loopkid [neutralTalk] (reachForward) | — | close-up, push-in 10 % | — |
 | 10 | 9.23 | 2.17 | and heard my little brother singing happy birthday. | bedroom | BEDROOM_NIGHT | — | — | close-up, push-in 22 % | hit |
@@ -19,7 +19,7 @@
 | 13 | 13.43 | 1.57 | And then I heard him say, | bedroom | BEDROOM_NIGHT | — | — | close-up, push-in 30 % | — |
 | 14 | 15.00 | 1.20 | I know you're in there, bro. | bedroom | BEDROOM_NIGHT | loopkid [nervous] | — | close-up, push-in 15 % | — |
 | 15 | 16.20 | 1.23 | You gotta get out. | bedroom | BEDROOM_NIGHT | loopkid [scream] | — | close-up, push-in 15 %, shake | hit |
-| 16 | 17.43 | 0.87 | The next morning, | fireStreet | DAY_SUN | bro [neutralTalk] (walk) | — | wide, pull-back x1.5, pan/whip | whoosh |
+| 16 | 17.43 | 0.87 | The next morning, | suburb | SUBURB_DAY | bro [neutralTalk] (walk) | — | wide, pull-back x1.5, pan/whip | whoosh |
 | 17 | 18.30 | 1.37 | I followed him to the arcade. | arcadeFront | DAY_SUN | bro [neutralTalk] (walk); loopkid [worried] (walk) | — | wide, push-in 12 % | — |
 | 18 | 19.67 | 1.23 | He walked right past the games | arcade | ARCADE_NEON | bro [neutralTalk] (walk) | — | medium, pan/whip | — |
 | 19 | 20.90 | 2.17 | and knocked on the back of a broken claw machine. | arcade | ARCADE_NEON | bro [neutralTalk] (knock3) | — | close-up, push-in 12 % | — |

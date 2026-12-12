@@ -36,8 +36,7 @@ def A(ch, pos, yaw=None, faces=("neutralTalk",), clips=(), **kw):
 
 BED = dict(set="bedroom", look="BEDROOM_NIGHT")
 ARC = dict(set="arcade", look="ARCADE_NEON")
-STREET = dict(set="fireStreet", look="DAY_SUN", setParams={"flames": False, "houses": {"lit": 0}},
-              lookOverrides={"fog": {"color": "#c4d2ec", "density": 0.0028}})
+STREET = dict(set="suburb", look="SUBURB_DAY")
 FRONT = dict(set="arcadeFront", look="DAY_SUN")
 PULLED = {"claw": {"pulled": 1}}
 DOPPEL = A("loopkid", [0, -21.3], 0, ("blank",), blink=False)

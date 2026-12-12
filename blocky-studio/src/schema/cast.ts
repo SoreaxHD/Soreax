@@ -17,6 +17,15 @@ export const characterDef = z.object({
   /** a 3D model (FBX with an R15 skeleton) under public/, used instead of the block avatar; the other fields stay
    *  as the fallback look and for colour checks */
   model: z.string().regex(/^[\w./-]+\.fbx$/).optional(),
+  /** restyle a model: hide material groups (name contains any of these), recolour materials by exact name
+   *  (a textured material is tinted), and add one of the built-in hair styles on top of the head */
+  modelStyle: z.object({
+    hide: z.array(z.string()).optional(),
+    colors: z.record(z.string(), hex).optional(),
+    hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, y: z.number().optional(), scale: z.number().optional() }).strict().optional(),
+  }).strict().optional(),
+  /** overall size: 1 = adult, about 0.78 = a younger kid */
+  scale: z.number().min(0.4).max(1.5).optional(),
   skin: hex,
   eyes: z.enum(["round", "ovals", "shine", "small"]).optional(),
   accessories: z.array(z.enum(["halo", "blindfold", "katanas"])).optional(),

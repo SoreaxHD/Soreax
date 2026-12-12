@@ -35,6 +35,22 @@
   }
  },
  "bro": {
+  "model": "models/loopkid/LoopKid.fbx",
+  "modelStyle": {
+   "hide": [
+    "Cap",
+    "Goggle",
+    "Katana"
+   ],
+   "colors": {
+    "LK_Hair_Black": "#f2c14e",
+    "LK_Suit_Black": "#2f7d34",
+    "LK_Shirt_White": "#ffd54f",
+    "LK_Shoe_White": "#f4f4f4",
+    "LK_Head": "#f6d3b6"
+   }
+  },
+  "scale": 0.78,
   "skin": "#f2c6a0",
   "hair": {
    "style": "spikyTop",
@@ -57,6 +73,21 @@
   }
  },
  "dad": {
+  "model": "models/loopkid/LoopKid.fbx",
+  "modelStyle": {
+   "hide": [
+    "Cap",
+    "Goggle",
+    "Katana"
+   ],
+   "colors": {
+    "LK_Hair_Black": "#4a3020",
+    "LK_Suit_Black": "#3b4650",
+    "LK_Shirt_White": "#a9c8e8",
+    "LK_Shoe_White": "#2a2a2a",
+    "LK_Head": "#e8b896"
+   }
+  },
   "skin": "#e2b088",
   "hair": {
    "style": "sidePart",
@@ -78,6 +109,25 @@
   }
  },
  "mom": {
+  "model": "models/loopkid/LoopKid.fbx",
+  "modelStyle": {
+   "hide": [
+    "Cap",
+    "Goggle",
+    "Katana"
+   ],
+   "colors": {
+    "LK_Hair_Black": "#7b3f1d",
+    "LK_Suit_Black": "#d99a2b",
+    "LK_Shirt_White": "#fff6e6",
+    "LK_Shoe_White": "#f4f4f4",
+    "LK_Head": "#f3cba8"
+   },
+   "hair": {
+    "style": "long",
+    "color": "#7b3f1d"
+   }
+  },
   "skin": "#efc39d",
   "hair": {
    "style": "bob",
@@ -99,6 +149,21 @@
   }
  },
  "neighbour": {
+  "model": "models/loopkid/LoopKid.fbx",
+  "modelStyle": {
+   "hide": [
+    "Cap",
+    "Goggle",
+    "Katana"
+   ],
+   "colors": {
+    "LK_Hair_Black": "#141414",
+    "LK_Suit_Black": "#5e35b1",
+    "LK_Shirt_White": "#d1c4e9",
+    "LK_Shoe_White": "#1e1e1e",
+    "LK_Head": "#8a5636"
+   }
+  },
   "skin": "#8a5636",
   "hair": {
    "style": "curly",

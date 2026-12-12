@@ -75,6 +75,7 @@ export class Avatar {
     if (acc.has("halo")) this.head.add(buildHalo(def.hair.style === "aviator" ? 1.88 : 1.68));
     if (acc.has("katanas")) this.lean.add(buildKatanas());
     this.lean.add(this.head);
+    if (def.scale) this.root.scale.setScalar(def.scale);
     this.setExpression(expression);
   }
 

@@ -1,10 +1,14 @@
 // Browser entry: parse an FBX, list its hierarchy (meshes, bones, materials) and render four views.
 import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
-(window as unknown as { inspect: (b64: string, size: number) => Promise<{ tree: string[]; png: string; anims: string[] }> }).inspect = async (b64, size) => {
+(window as unknown as { inspect: (b64: string, size: number) => Promise<{ tree: string[]; png: string; anims: string[]; groups: string[] }> }).inspect = async (b64, size) => {
   const buf = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer;
   const obj = new FBXLoader().parse(buf, "");
   await new Promise((r) => setTimeout(r, 1500)); // embedded textures decode asynchronously
+  const hide = (window as unknown as { hide?: string[] }).hide ?? [];
+  obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) for (const mat of ([] as THREE.Material[]).concat(m.material)) if (hide.some((h) => mat.name.includes(h))) mat.visible = false; });
+  // triangles per material group
+  obj.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && Array.isArray(m.material)) for (const g of m.geometry.groups) (window as unknown as { groups: string[] }).groups.push(`${(m.material as THREE.Material[])[g.materialIndex!].name}: ${g.count / 3} tris`); });
   const tree: string[] = [];
   const walk = (o: THREE.Object3D, d: number) => {
     const m = o as THREE.Mesh; let extra = "";
@@ -29,5 +33,5 @@ import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
     cam.position.set(c.x + Math.sin(a) * L * 1.7, c.y + s.y * ((window as unknown as { lookY?: number }).lookY ?? 0) + L * 0.2, c.z + Math.cos(a) * L * 1.7); cam.lookAt(c.x, c.y + s.y * ((window as unknown as { lookY?: number }).lookY ?? 0), c.z);
     r.setViewport(i * size, 0, size, size); r.setScissor(i * size, 0, size, size); r.render(scene, cam);
   });
-  return { tree, png: r.domElement.toDataURL("image/png"), anims: (obj.animations ?? []).map((a) => a.name + " " + a.duration.toFixed(2)) };
+  return { tree, png: r.domElement.toDataURL("image/png"), groups: (window as unknown as { groups: string[] }).groups, anims: (obj.animations ?? []).map((a) => a.name + " " + a.duration.toFixed(2)) };
 };

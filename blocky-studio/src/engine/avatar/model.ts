@@ -14,6 +14,7 @@ import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
+import { buildHair } from "./hair";
 
 const cache = new Map<string, THREE.Object3D>();
 const d2r = Math.PI / 180;
@@ -69,6 +70,22 @@ export const preloadModels = async (paths: string[], resolveUrl: (p: string) => 
 /** every `"model": "..."` value inside a props object */
 export const modelPaths = (props: unknown) => [...new Set([...JSON.stringify(props ?? {}).matchAll(/"model":"([^"]+)"/g)].map((m) => m[1]))];
 
+/** bounds of the head mesh part (the material group whose name contains "Head") in world space, at rest */
+const headBounds = (model: THREE.Object3D) => {
+  const box = new THREE.Box3(), v = new THREE.Vector3();
+  model.updateMatrixWorld(true);
+  model.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !Array.isArray(m.material)) return;
+    const pos = m.geometry.getAttribute("position"), idx = m.geometry.getIndex();
+    for (const g of m.geometry.groups) {
+      if (!(m.material as THREE.Material[])[g.materialIndex!].name.includes("Head")) continue;
+      for (let i = g.start; i < g.start + g.count; i++) box.expandByPoint(v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(m.matrixWorld));
+    }
+  });
+  return box;
+};
+
 type Joint = { bone: THREE.Bone; restLocal: THREE.Quaternion; restWorld: THREE.Quaternion; restWorldInv: THREE.Quaternion };
 
 export class ModelAvatar {
@@ -82,6 +99,20 @@ export class ModelAvatar {
     const src = def.model ? cache.get(def.model) : undefined;
     if (!src) throw new Error(`model "${def.model}" was not preloaded`);
     const model = cloneSkinned(src);
+    // per-character look: materials are shared between clones, so copy them before changing anything
+    const st = def.modelStyle;
+    model.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const one = (mat: THREE.Material) => {
+        const c = mat.clone() as THREE.MeshStandardMaterial;
+        if (st?.hide?.some((h) => c.name.includes(h))) c.visible = false;
+        const col = st?.colors?.[c.name];
+        if (col) c.color.set(col);
+        return c;
+      };
+      m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
+    });
     const holder = new THREE.Group();
     holder.add(model);
     this.lean.add(holder);
@@ -106,6 +137,24 @@ export class ModelAvatar {
       const restWorld = bone.getWorldQuaternion(new THREE.Quaternion());
       this.joints.set(name, { bone, restLocal: bone.quaternion.clone(), restWorld, restWorldInv: restWorld.clone().invert() });
     }
+
+    // extra hair: a built-in hair shell (made for a head 1.2 tall with its origin at the chin), fitted to the model's head
+    if (st?.hair) {
+      const hb = headBounds(model);
+      const j = this.joints.get("Head")!;
+      const a = new THREE.Object3D();
+      const k = (hb.max.y - hb.min.y) / 1.2 * (st.hair.scale ?? 1);
+      // place the anchor at the bottom centre of the head, body-aligned, in the Head bone's space
+      const p = new THREE.Vector3((hb.min.x + hb.max.x) / 2, hb.min.y + (st.hair.y ?? 0), (hb.min.z + hb.max.z) / 2);
+      j.bone.updateMatrixWorld(true);
+      a.position.copy(j.bone.worldToLocal(p));
+      a.quaternion.copy(j.restWorldInv);
+      a.scale.setScalar(k / j.bone.getWorldScale(new THREE.Vector3()).x);
+      a.add(buildHair(st.hair.style, st.hair.color));
+      a.traverse((o) => { o.castShadow = true; });
+      j.bone.add(a);
+    }
+    if (def.scale) this.root.scale.setScalar(def.scale);
   }
 
   /** set a joint to its rest rotation followed by `d`, a rotation in body space */

@@ -105,22 +105,22 @@ S("follow", 82, FRONT, [A("bro", [1, -4], None, ("neutralTalk",), clips=[{"clip"
   push([-1, 5.5, 16], [0, 6.5, -12], 0.12), shadow={"focus": [0, 0, -6], "extent": 28})
 # 18 He walked right past the games
 S("past_games", 88, ARC, [A("bro", [0, 6], None, ("neutralTalk",), clips=[{"clip": "walk", "at": -100}], to=[-0.5, -9])],
-  move([5, 5.6, 12], [0, 4, 4], [4, 5.4, -1], [-0.5, 4, -9], ease="linear"), shadow={"focus": [0, 0, -2], "extent": 24})
+  move([5, 5.0, 12], [0, 3.4, 4], [4, 4.8, -1], [-0.5, 3.4, -9], ease="linear"), shadow={"focus": [0, 0, -2], "extent": 24})
 # 19 and knocked on the back of a broken claw machine.
 S("claw_knock", 94, ARC, [A("bro", [-4.2, -15.8], 90, ("neutralTalk",), clips=[{"clip": "knock3", "word": 95}])],
-  push([2.5, 5.2, -9.5], [-2.6, 4.2, -15.6], 0.12), shadow={"focus": [-1, 0, -15], "extent": 12})
+  push([2.5, 4.2, -9.5], [-2.6, 3.0, -15.6], 0.12), shadow={"focus": [-1, 0, -15], "extent": 12})
 # 20 Three knocks,
 S("knock3", 104, ARC, [A("bro", [-4.2, -15.8], 90, ("deadpan",), clips=[{"clip": "knock3", "word": 104}])],
-  push([1.5, 6.4, -10.2], [-3.0, 3.6, -15.8], 0.12), shadow={"focus": [-2, 0, -15], "extent": 8})
+  push([1.5, 5.2, -10.2], [-3.0, 2.6, -15.8], 0.12), shadow={"focus": [-2, 0, -15], "extent": 8})
 # 21 a pause, two more.
 S("knock2", 106, ARC, [A("bro", [-4.2, -15.8], 90, ("deadpan",), clips=[{"clip": "knock2", "word": 108}])],
-  push([-8.4, 5.2, -11.2], [-2.6, 3.8, -16.0], 0.1), shadow={"focus": [-2, 0, -15], "extent": 8})
+  push([-8.4, 4.2, -11.2], [-2.6, 2.8, -16.0], 0.1), shadow={"focus": [-2, 0, -15], "extent": 8})
 # 22 That was our secret knock.
 S("secret", 110, ARC, [A("loopkid", [-7.4, -10.8], yaw_to([-7.4, -10.8], [-2, -15.8]), ("hollowShock",))],
   push([-4.4, 4.8, -13.6], [-7.4, 4.4, -10.8], 0.12), shadow={"focus": [-6, 0, -11], "extent": 10})
 # 23 And something inside knocked back.
 S("knock_back", 115, ARC, [A("bro", [-4.2, -15.8], 90, ("deadpan", (118, "scream")), clips=[{"clip": "flinch", "word": 118}])],
-  push([3.0, 5.2, -8.6], [-2.6, 4.2, -15.6], 0.14, shake=[{"f0": 24, "f1": 40, "ampDeg": [0.4, 0.8], "mode": "alt", "bursts": 3}]),
+  push([3.0, 4.2, -8.6], [-2.6, 3.0, -15.6], 0.14, shake=[{"f0": 24, "f1": 40, "ampDeg": [0.4, 0.8], "mode": "alt", "bursts": 3}]),
   shadow={"focus": [-1, 0, -15], "extent": 12}, sound="hit")
 # 24 We pulled the machine away from the wall.
 S("pull", 120, dict(ARC, setParams={"clawAnim": [6, 38, 0, 1]}),
@@ -145,7 +145,7 @@ S("sleeve", 161, dict(ARC, setParams=PULLED), [DOPPEL, A("loopkid", [-0.8, -15.4
   push([1.8, 5.0, -24.6], [0.4, 4.0, -15.0], 0.1), shadow={"focus": [1.5, 0, -15], "extent": 10})
 # 31 Don't touch the glass, he said.
 S("dont_touch", 166, dict(ARC, setParams=PULLED), [A("bro", [1.6, -15.0], 200, ("angryTalk",), talk=[166, 169])],
-  push([1.0, 4.6, -20.4], [1.6, 4.4, -15.0], 0.12), shadow={"focus": [1.5, 0, -15], "extent": 8})
+  push([1.0, 3.7, -20.4], [1.6, 3.0, -15.0], 0.12), shadow={"focus": [1.5, 0, -15], "extent": 8})
 # 32 That's how the first one got behind us.
 S("first_one", 172, dict(ARC, setParams=PULLED), [A("loopkid", [0, -21.3], 0, ("blank", (177, "smug")), blink=False)],
   push([0.8, 4.6, -15.4], [0, 4.4, -21.3], 0.18), shadow={"focus": [0, 0, -20], "extent": 8})
@@ -154,7 +154,7 @@ S("door", 180, dict(ARC, setParams={"claw": {"pulled": 1}, "doorAnim": [8, 30, 0
   push([2.5, 4.6, 2.0], [9, 4.0, 14], 0.1), shadow={"focus": [8, 0, 10], "extent": 14}, sound="whoosh")
 # 34 My brother looked toward the entrance and whispered,
 S("look_door", 184, dict(ARC, setParams={"claw": {"pulled": 1}, "doorOpen": 0.8}), [A("bro", [1.6, -15.0], 180, ("worried",), clips=[{"clip": "lookLeft", "word": 186}])],
-  push([1.2, 4.6, -20.6], [1.6, 4.4, -15.0], 0.12), shadow={"focus": [1.5, 0, -15], "extent": 8})
+  push([1.2, 3.7, -20.6], [1.6, 3.0, -15.0], 0.12), shadow={"focus": [1.5, 0, -15], "extent": 8})
 # 35 that's you from yesterday.
 S("yesterday", 192, dict(ARC, setParams={"claw": {"pulled": 1}, "doorOpen": 0.8}),
   [A("loopkid", [9, 13.0], 180, ("blank",), clips=[{"clip": "walk", "at": -100}], to=[8.6, 10.6], blink=False)],

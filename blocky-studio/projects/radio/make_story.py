@@ -164,6 +164,46 @@ S("hide", 196, dict(ARC, setParams={"claw": {"pulled": 1}, "doorOpen": 0.8}),
   [A("loopkid", [-5.6, -3.0], 60, ("scream",), clips=[{"clip": "duck", "word": 196}]), A("bro", [-7.4, -0.6], 70, ("nervous",), clips=[{"clip": "duck", "at": 2}])],
   push([-0.4, 4.8, 4.6], [-6.5, 3.0, -2.3], 0.1), shadow={"focus": [-6, 0, -2], "extent": 10}, sound="hit")
 
+# sound effects: the user's pack for punctuation (sfx/usage.md), synthesised knocks, radio static and door for the world
+W = lambda t, w, **k: dict(type=t, word=w, **k)
+T = lambda t, at=0, **k: dict(type=t, at=at, **k)
+SFX = {
+    "radio_intro": [W("bell_pop", 4)],
+    "listen": [W("pop_soft", 11)],
+    "people": [T("transition")],
+    "meet": [W("pop_c", 21), W("whoosh_quick", 22)],
+    "dad_radio": [T("transition"), W("pop_b", 29)],
+    "dad_mom": [W("pop_soft_in", 35)],
+    "friday": [T("transition"), T("clock_tick", 0, dur="shot", gain=-8)],
+    "turn_on": [W("click", 41), W("radio_on", 42, gain=-4)],
+    "radio_on": [T("radio_static", 0, dur="shot", gain=-16)],
+    "face_shock": [W("pop_soft", 53)],
+    "six_months": [W("clock_tick", 60, gain=-8)],
+    "radio_say": [T("radio_static", 0, dur="shot", gain=-13)],
+    "face_scared": [T("radio_static", 0, dur="shot", gain=-16)],
+    "radio_out": [T("radio_static", 0, dur="shot", gain=-12), W("riser_fear", 78, lead=7.15, gain=-6)],
+    "morning": [T("transition")],
+    "follow": [W("pop_b", 87)],
+    "past_games": [W("whoosh_quick", 89)],
+    "claw_knock": [W("knock", 95, gain=-3)],
+    "knock3": [W("knock3", 105, gain=-3)],
+    "knock2": [W("knock2", 108, gain=-3)],
+    "secret": [W("pop_soft", 113)],
+    "knock_back": [W("knock_back", 118, gain=-1)],
+    "pull": [W("whoosh_air", 121), W("loading_soft", 123, gain=-6)],
+    "panel": [W("riser", 132, lead=1.84, gain=-4), W("camera_shutter", 132, gain=-4)],
+    "myself": [W("pop_b", 140)],
+    "candles": [W("bell_pop", 152)],
+    "hundreds": [W("pop_c", 158)],
+    "sleeve": [W("whoosh_quick", 163)],
+    "dont_touch": [W("pop_soft", 167)],
+    "door": [W("riser_burst", 182, lead=2.31, gain=-4), W("door_swish", 182, gain=-4)],
+    "yesterday": [W("camera_shutter", 193, gain=-4)],
+    "hide": [W("whoosh_air", 196)],
+}
+for sh in shots:
+    if sh["id"] in SFX: sh["sfx"] = SFX[sh["id"]]
+
 story = {"audio": "audio/radio.wav", "names": [], "sfx": [], "endHoldFrames": 32, "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w"), indent=1)
 print(f"{len(shots)} shots")

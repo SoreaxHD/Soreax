@@ -81,6 +81,12 @@ Earlier:
   audio. Radio (1527 frames) took about 25 minutes that way.
 - **The user prefers the sunny suburb to the grey brick street** for LoopKid videos: use the `suburb` set with the
   `SUBURB_DAY` look for streets (road 14 wide by default; the user asked for it a little wider than 10).
+- **LoopKid is the user's real Roblox model** (`public/models/loopkid/LoopKid.fbx`, cast `"model"`). The user wants the
+  whole cast in that style: the side characters use the same FBX with cap, goggles and katanas hidden and recoloured
+  materials (`modelStyle`). The model face is geometry, so expressions do not show; stage emotion with poses and camera.
+  Model avatars render at roughly a quarter of the block-avatar speed: plan about 90 minutes for a 50-second video.
+- **A character scaled down (`scale`, the brother at 0.78) needs its close-ups re-aimed:** lower the camera and its target
+  by about 1 unit, or the face sits in the caption band.
 
 ## Built in
 

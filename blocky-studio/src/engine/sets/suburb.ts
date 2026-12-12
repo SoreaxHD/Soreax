@@ -1,5 +1,5 @@
-// Suburb street: a sunny American-style residential street. A road along z (x -5..5, yellow centre line), kerbs,
-// sidewalks at x = +-6.5, lawns, and two rows of two-storey clapboard houses at x = +-23.5 facing the road, each with
+// Suburb street: a sunny American-style residential street. A road along z (x -7..7 by default, `roadWidth`, yellow
+// centre line), kerbs, sidewalks beside it, lawns, and two rows of two-storey clapboard houses facing the road, each with
 // shutters, flower boxes, a porch, a picket fence, a mailbox, bushes and a tree. Power poles with wires run along the
 // left side, cars are parked along both kerbs (none between z = carsClear[0] and carsClear[1], where actors stand).
 // Scale matches the avatars (about 5.3 units tall): the houses are scaled x2, so doors are about 6 units high.
@@ -16,8 +16,10 @@ export type SuburbParams = {
   carsClear: [number, number];
   /** first and last house row position along z */
   span: [number, number];
+  /** asphalt width; everything beside the road moves out with it */
+  roadWidth: number;
 };
-export const SUBURB_DEFAULTS: SuburbParams = { night: false, cars: true, carsClear: [-32, 12], span: [-150, 70] };
+export const SUBURB_DEFAULTS: SuburbParams = { night: false, cars: true, carsClear: [-32, 12], span: [-150, 70], roadWidth: 14 };
 
 const rng = (seed: number) => {
   let s = (seed * 2654435761) >>> 0 || 1;
@@ -209,11 +211,12 @@ const hydrant = () => {
 };
 
 export const buildSuburb = (scene: THREE.Scene, p: SuburbParams) => {
+  const e = p.roadWidth / 2 - 5; // how far everything beside the road moves out
   const flat = (m: THREE.Mesh) => { m.rotation.x = -Math.PI / 2; return m; };
   flat(plane(600, 600, new THREE.MeshStandardMaterial({ map: grassTex(p.night ? "#3f7330" : "#5c9a42", [120, 120]) }), 0, 0, 0, scene));
-  flat(plane(10, 600, new THREE.MeshStandardMaterial({ map: asphaltTex([1, 46]) }), 0, 0.02, 0, scene));
-  for (const x of [-6.5, 6.5]) flat(plane(3, 600, new THREE.MeshStandardMaterial({ map: concreteTex([1, 200]) }), x, 0.04, 0, scene));
-  for (const x of [-5.05, 5.05]) box(0.3, 0.3, 600, S("#bdbdbd"), x, 0.15, 0, scene);
+  flat(plane(p.roadWidth, 600, new THREE.MeshStandardMaterial({ map: asphaltTex([1, 46]) }), 0, 0.02, 0, scene));
+  for (const x of [-6.5 - e, 6.5 + e]) flat(plane(3, 600, new THREE.MeshStandardMaterial({ map: concreteTex([1, 200]) }), x, 0.04, 0, scene));
+  for (const x of [-5.05 - e, 5.05 + e]) box(0.3, 0.3, 600, S("#bdbdbd"), x, 0.15, 0, scene);
 
   const walls = ["#e8e0cf", "#cfd8dc", "#f1e3c6", "#c9d6c0", "#e6cfc9", "#d8d0e6"], roofs = ["#4a3426", "#38404a", "#5b2f2a", "#3b4a35"];
   const shutters = ["#2f4f6f", "#6d2e2e", "#2e5d3a", "#4a4a4a"], carCols = ["#1e88e5", "#e53935", "#fdd835", "#43a047", "#f5f5f5", "#8e24aa"];
@@ -221,21 +224,21 @@ export const buildSuburb = (scene: THREE.Scene, p: SuburbParams) => {
   for (let z = p.span[0]; z <= p.span[1]; z += 26) for (const side of [-1, 1]) {
     const hs = house({ wall: walls[k % walls.length], roof: roofs[k % roofs.length], shutter: shutters[k % 4], lit: p.night && k % 3 !== 1, seed: k });
     k++;
-    hs.scale.setScalar(2); hs.position.set(side * 23.5, 0, z); hs.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; scene.add(hs);
-    const path = flat(plane(2.6, 7.5, new THREE.MeshStandardMaterial({ map: concreteTex([1, 2]) }), side * 11.7, 0.05, z, scene)); path.rotation.z = Math.PI / 2;
-    const tree = k % 3 === 0 ? pineTree(1.9) : roundTree(1.55 + (k % 2) * 0.2, k); tree.position.set(side * 17, 0, z + 13); scene.add(tree);
-    for (const dz of [-6.6, 6.6]) { const f = fence(9.5); f.scale.setScalar(1.25); f.position.set(side * 8.4, 0, z + dz); f.rotation.y = Math.PI / 2; scene.add(f); }
-    const mb = mailbox(["#d32f2f", "#1565c0", "#2e7d32"][k % 3]); mb.scale.setScalar(1.6); mb.position.set(side * 8.3, 0, z + 2.2); scene.add(mb);
-    for (const dz of [-4, 4]) { const b = bush(1.4, k % 2 ? "#3f9a36" : "#4caf50"); b.position.set(side * 13.2, 0, z + dz); scene.add(b); }
-    const fl = flowers(16, 5, k); fl.position.set(side * 9.6, 0, z - 7); fl.rotation.y = Math.PI / 2; scene.add(fl);
+    hs.scale.setScalar(2); hs.position.set(side * (23.5 + e), 0, z); hs.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; scene.add(hs);
+    const path = flat(plane(2.6, 7.5, new THREE.MeshStandardMaterial({ map: concreteTex([1, 2]) }), side * (11.7 + e), 0.05, z, scene)); path.rotation.z = Math.PI / 2;
+    const tree = k % 3 === 0 ? pineTree(1.9) : roundTree(1.55 + (k % 2) * 0.2, k); tree.position.set(side * (17 + e), 0, z + 13); scene.add(tree);
+    for (const dz of [-6.6, 6.6]) { const f = fence(9.5); f.scale.setScalar(1.25); f.position.set(side * (8.4 + e), 0, z + dz); f.rotation.y = Math.PI / 2; scene.add(f); }
+    const mb = mailbox(["#d32f2f", "#1565c0", "#2e7d32"][k % 3]); mb.scale.setScalar(1.6); mb.position.set(side * (8.3 + e), 0, z + 2.2); scene.add(mb);
+    for (const dz of [-4, 4]) { const b = bush(1.4, k % 2 ? "#3f9a36" : "#4caf50"); b.position.set(side * (13.2 + e), 0, z + dz); scene.add(b); }
+    const fl = flowers(16, 5, k); fl.position.set(side * (9.6 + e), 0, z - 7); fl.rotation.y = Math.PI / 2; scene.add(fl);
     const cz = z + 9;
     if (p.cars && k % 3 !== 2 && (cz < p.carsClear[0] || cz > p.carsClear[1])) {
-      const c = car(carCols[k % 6], p.night); c.position.set(side * 2.55, 0, cz); c.rotation.y = side > 0 ? 0 : Math.PI; scene.add(c);
+      const c = car(carCols[k % 6], p.night); c.position.set(side * (2.55 + e), 0, cz); c.rotation.y = side > 0 ? 0 : Math.PI; scene.add(c);
     }
   }
   // power poles and two sagging wires on the left side
   const poles: [number, number][] = [];
-  for (let z = p.span[0]; z <= p.span[1]; z += 24) { const pp = powerPole(15); pp.position.set(-8.4, 0, z + 5); scene.add(pp); poles.push([-8.4, z + 5]); }
+  for (let z = p.span[0]; z <= p.span[1]; z += 24) { const pp = powerPole(15); pp.position.set(-8.4 - e, 0, z + 5); scene.add(pp); poles.push([-8.4 - e, z + 5]); }
   for (const dx of [-1.1, 1.1]) {
     const pts: THREE.Vector3[] = [];
     for (let i = 0; i < poles.length - 1; i++) {
@@ -246,8 +249,8 @@ export const buildSuburb = (scene: THREE.Scene, p: SuburbParams) => {
   }
   // street lamps on the right sidewalk; at night the nearest ones carry a light
   for (let z = p.span[0] + 12; z <= p.span[1]; z += 36) {
-    const l = streetLamp(p.night); l.position.set(7.9, 0, z); l.rotation.y = Math.PI; scene.add(l);
-    if (p.night && Math.abs(z) < 60) { const pl = new THREE.PointLight("#ffd98a", 40, 22, 2); pl.position.set(6, 8.6, z); scene.add(pl); }
+    const l = streetLamp(p.night); l.position.set(7.9 + e, 0, z); l.rotation.y = Math.PI; scene.add(l);
+    if (p.night && Math.abs(z) < 60) { const pl = new THREE.PointLight("#ffd98a", 40, 22, 2); pl.position.set(6 + e, 8.6, z); scene.add(pl); }
   }
-  const hy = hydrant(); hy.scale.setScalar(1.6); hy.position.set(7.6, 0, 6); scene.add(hy);
+  const hy = hydrant(); hy.scale.setScalar(1.6); hy.position.set(7.6 + e, 0, 6); scene.add(hy);
 };

@@ -1,0 +1,362 @@
+[
+ {
+  "n": 1,
+  "id": "town",
+  "t": 0,
+  "dur": 0.7,
+  "line": "In this town,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "very wide, push-in 8 %"
+ },
+ {
+  "n": 2,
+  "id": "radio_intro",
+  "t": 0.7,
+  "dur": 1.27,
+  "line": "the radio plays the one song",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 3,
+  "id": "listen",
+  "t": 1.97,
+  "dur": 0.87,
+  "line": "you'll hear tomorrow.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 4,
+  "id": "people",
+  "t": 2.83,
+  "dur": 1.23,
+  "line": "Most people use it to figure out who they'll",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 5,
+  "id": "meet",
+  "t": 4.07,
+  "dur": 0.87,
+  "line": "spend the day with.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 6,
+  "id": "dad_radio",
+  "t": 4.93,
+  "dur": 1.6,
+  "line": "My dad heard his wedding song the night before",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 7,
+  "id": "dad_mom",
+  "t": 6.53,
+  "dur": 1.1,
+  "line": "he met my mom.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 8,
+  "id": "friday",
+  "t": 7.63,
+  "dur": 0.67,
+  "line": "Last Friday,",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "medium"
+ },
+ {
+  "n": 9,
+  "id": "turn_on",
+  "t": 8.3,
+  "dur": 0.93,
+  "line": "I turned on my radio",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 10,
+  "id": "radio_on",
+  "t": 9.23,
+  "dur": 2.17,
+  "line": "and heard my little brother singing happy birthday.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 22 %"
+ },
+ {
+  "n": 11,
+  "id": "face_shock",
+  "t": 11.4,
+  "dur": 0.93,
+  "line": "Singing it to me.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 12,
+  "id": "six_months",
+  "t": 12.33,
+  "dur": 1.1,
+  "line": "My birthday was six months away.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 13,
+  "id": "radio_say",
+  "t": 13.43,
+  "dur": 1.57,
+  "line": "And then I heard him say,",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 30 %"
+ },
+ {
+  "n": 14,
+  "id": "face_scared",
+  "t": 15,
+  "dur": 1.2,
+  "line": "I know you're in there, bro.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 15 %"
+ },
+ {
+  "n": 15,
+  "id": "radio_out",
+  "t": 16.2,
+  "dur": 1.23,
+  "line": "You gotta get out.",
+  "look": "BEDROOM_NIGHT",
+  "set": "bedroom",
+  "camera": "close-up, push-in 15 %, shake"
+ },
+ {
+  "n": 16,
+  "id": "morning",
+  "t": 17.43,
+  "dur": 0.87,
+  "line": "The next morning,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, pull-back x1.5, pan/whip"
+ },
+ {
+  "n": 17,
+  "id": "follow",
+  "t": 18.3,
+  "dur": 1.37,
+  "line": "I followed him to the arcade.",
+  "look": "DAY_SUN",
+  "set": "arcadeFront",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 18,
+  "id": "past_games",
+  "t": 19.67,
+  "dur": 1.23,
+  "line": "He walked right past the games",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 19,
+  "id": "claw_knock",
+  "t": 20.9,
+  "dur": 2.17,
+  "line": "and knocked on the back of a broken claw machine.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 20,
+  "id": "knock3",
+  "t": 23.07,
+  "dur": 0.87,
+  "line": "Three knocks,",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 21,
+  "id": "knock2",
+  "t": 23.93,
+  "dur": 1.73,
+  "line": "a pause, two more.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 22,
+  "id": "secret",
+  "t": 25.67,
+  "dur": 1.57,
+  "line": "That was our secret knock.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 23,
+  "id": "knock_back",
+  "t": 27.23,
+  "dur": 1.73,
+  "line": "And something inside knocked back.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 14 %, shake"
+ },
+ {
+  "n": 24,
+  "id": "pull",
+  "t": 28.97,
+  "dur": 1.6,
+  "line": "We pulled the machine away from the wall.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 8 %"
+ },
+ {
+  "n": 25,
+  "id": "panel",
+  "t": 30.57,
+  "dur": 1.53,
+  "line": "Behind it was a glass panel.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 26,
+  "id": "ots",
+  "t": 32.1,
+  "dur": 0.97,
+  "line": "On the other side,",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 27,
+  "id": "myself",
+  "t": 33.07,
+  "dur": 2.83,
+  "line": "I saw myself, wearing the same clothes I had on that morning.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up"
+ },
+ {
+  "n": 28,
+  "id": "candles",
+  "t": 35.9,
+  "dur": 1.9,
+  "line": "Used birthday candles lined up on the floor.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 29,
+  "id": "hundreds",
+  "t": 37.8,
+  "dur": 1.27,
+  "line": "Hundreds of them.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 30,
+  "id": "sleeve",
+  "t": 39.07,
+  "dur": 1.53,
+  "line": "My brother grabbed my sleeve.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 31,
+  "id": "dont_touch",
+  "t": 40.6,
+  "dur": 1.23,
+  "line": "Don't touch the glass, he said.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 32,
+  "id": "first_one",
+  "t": 41.83,
+  "dur": 2.4,
+  "line": "That's how the first one got behind us.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 33,
+  "id": "door",
+  "t": 44.23,
+  "dur": 1.57,
+  "line": "The arcade door opened.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 10 %"
+ },
+ {
+  "n": 34,
+  "id": "look_door",
+  "t": 45.8,
+  "dur": 2.3,
+  "line": "My brother looked toward the entrance and whispered,",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "close-up, push-in 12 %"
+ },
+ {
+  "n": 35,
+  "id": "yesterday",
+  "t": 48.1,
+  "dur": 1.37,
+  "line": "that's you from yesterday.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 36,
+  "id": "hide",
+  "t": 49.47,
+  "dur": 1.43,
+  "line": "Hide.",
+  "look": "ARCADE_NEON",
+  "set": "arcade",
+  "camera": "medium, push-in 10 %"
+ }
+]

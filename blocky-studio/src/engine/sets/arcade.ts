@@ -13,6 +13,9 @@ import { box, cyl, glow, neonText, plane, pointLight, signTexture, std, surface 
 export type ArcadeParams = {
   claw: { pulled: number; broken: boolean };
   doorOpen: number;
+  /** animate within the shot: [first local frame, last local frame, value from, value to] (eased) */
+  clawAnim?: [number, number, number, number];
+  doorAnim?: [number, number, number, number];
   /** the hidden room's candles: how many, and the fraction that burn */
   candles: { count: number; lit: number };
   wall: string; neon: [string, string, string];
@@ -159,15 +162,16 @@ export const buildArcade = (scene: THREE.Scene, p: ArcadeParams, seed: number): 
     const l = cabinet(k); l.position.set(-W / 2 + 1.7, 0, z); l.rotation.y = Math.PI / 2; scene.add(l);
     const r = cabinet(k + 3); r.position.set(W / 2 - 1.7, 0, z); r.rotation.y = -Math.PI / 2; scene.add(r);
   }
-  for (const x of [-11.5, -8.2, -4.9, 4.9, 8.2, 11.5]) { const c = cabinet(k++); c.position.set(x, 0, Z0 + 1.7); scene.add(c); }
+  for (const x of [-11.5, -8.2, 8.2, 11.5]) { const c = cabinet(k++); c.position.set(x, 0, Z0 + 1.7); scene.add(c); }
   // a back-to-back island of cabinets down the middle of the room
   for (const z of [-2, 1.3]) for (const s of [-1, 1]) { const c = cabinet(k++); c.position.set(s * 1.4 - 9, 0, z); c.rotation.y = s * Math.PI / 2; scene.add(c); }
   // the claw machine, slid forward as it is pulled away from the wall
-  const pulled = Math.min(1, Math.max(0, p.claw.pulled));
   const claw = clawMachine(p.claw.broken);
-  claw.position.set(pulled * 1.2, 0, Z0 + 2.15 + pulled * 4.2);
-  claw.rotation.y = -pulled * 0.25;
+  const placeClaw = (v: number) => { const q = Math.min(1, Math.max(0, v)); claw.position.set(q * 1.2, 0, Z0 + 2.15 + q * 4.2); claw.rotation.y = -q * 0.25; };
+  placeClaw(p.claw.pulled);
   scene.add(claw);
+  const anim = (a: [number, number, number, number], f: number) => { const t = Math.min(1, Math.max(0, (f - a[0]) / Math.max(1, a[1] - a[0]))), e = t * t * (3 - 2 * t); return a[2] + (a[3] - a[2]) * e; };
+  if (p.clawAnim) { const a = p.clawAnim; fx.push({ object: new THREE.Object3D(), update: (f) => placeClaw(anim(a, f)) }); }
 
   // the glass panel and the hidden room behind it
   const glass = new THREE.MeshPhysicalMaterial({ color: "#a8c8d8", transparent: true, opacity: 0.22, roughness: 0.02, metalness: 0.1, depthWrite: false });
@@ -211,13 +215,15 @@ export const buildArcade = (scene: THREE.Scene, p: ArcadeParams, seed: number): 
   fx.push({ object: new THREE.Object3D(), update: (frame) => { roomLight.intensity = 26 * (0.85 + 0.25 * hash01(Math.floor(frame / 2), seed + 9)); } });
 
   // the entrance: glass double doors swinging in, daylight outside, a WELCOME sign above
-  const open = Math.min(1, Math.max(0, p.doorOpen));
+  const open = Math.min(1, Math.max(0, p.doorAnim ? Math.max(p.doorAnim[2], p.doorAnim[3]) : p.doorOpen));
+  const hinges: [THREE.Group, number][] = [];
   const doorGlass = new THREE.MeshPhysicalMaterial({ color: "#d8ecff", transparent: true, opacity: 0.25, roughness: 0.05, depthWrite: false });
   const dframe = std("#c8c8d0", { metalness: 0.7, roughness: 0.3 });
   for (const s of [-1, 1]) {
     const hinge = new THREE.Group(), half = (dx1 - dx0) / 2;
     hinge.position.set(s < 0 ? dx0 : dx1, 0, Z1 - 0.1);
-    hinge.rotation.y = s * -open * 1.35;
+    hinge.rotation.y = s * -Math.min(1, Math.max(0, p.doorOpen)) * 1.35;
+    hinges.push([hinge, s]);
     const leaf = new THREE.Group(); leaf.position.x = -s * half / 2; hinge.add(leaf);
     plane(leaf, half - 0.2, dh - 0.3, doorGlass, [0, dh / 2, 0], [0, Math.PI, 0]);
     box(leaf, [half, 0.2, 0.12], dframe, [0, 0.1, 0]); box(leaf, [half, 0.2, 0.12], dframe, [0, dh - 0.1, 0]);
@@ -227,7 +233,8 @@ export const buildArcade = (scene: THREE.Scene, p: ArcadeParams, seed: number): 
   }
   const outside = signTexture(256, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#cfe6ff"); g.addColorStop(0.55, "#fff8ea"); g.addColorStop(0.56, "#bdb4a6"); g.addColorStop(1, "#9c9488"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
   plane(scene, 9, 10, glow("#ffffff", 0.8, outside), [(dx0 + dx1) / 2, 4, Z1 + 3], [0, Math.PI, 0]);
-  if (open > 0.05) pointLight(scene, "#fff2dc", 14 * open, [(dx0 + dx1) / 2, 5, Z1 - 1.5], 20, 2);
+  const doorLight = pointLight(scene, "#fff2dc", 14 * open, [(dx0 + dx1) / 2, 5, Z1 - 1.5], 20, 2);
+  if (p.doorAnim) { const a = p.doorAnim; fx.push({ object: new THREE.Object3D(), update: (f) => { const v = Math.min(1, Math.max(0, anim(a, f))); for (const [h, s] of hinges) h.rotation.y = s * -v * 1.35; doorLight.intensity = 14 * v; } }); }
   const welcome = signTexture(512, 110, (c, w, h) => { c.fillStyle = "#120c20"; c.fillRect(0, 0, w, h); neonText(c, "WELCOME", w / 2, h / 2 + 4, 78, "#2ee6ff"); });
   plane(scene, 5.4, 1.15, glow("#ffffff", 0.95, welcome), [(dx0 + dx1) / 2, dh + 1.2, Z1 - 0.35], [0, Math.PI, 0]);
   const mat = signTexture(256, 128, (c, w, h) => { c.fillStyle = "#3a1f14"; c.fillRect(0, 0, w, h); c.fillStyle = "#e8c070"; c.font = "bold 40px Arial"; c.textAlign = "center"; c.fillText("WELCOME", w / 2, h / 2 + 14); });

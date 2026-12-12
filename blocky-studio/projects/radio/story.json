@@ -1,0 +1,2736 @@
+{
+ "audio": "audio/radio.wav",
+ "names": [],
+ "sfx": [],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "town",
+   "cue": 0,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0
+    }
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#c4d2ec",
+     "density": 0.0028
+    }
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      -4,
+      -14
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 160
+    },
+    {
+     "character": "neighbour",
+     "pos": [
+      3,
+      -22
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 200
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       9,
+       16
+      ],
+      "target": [
+       -6,
+       4,
+       -30
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.2,
+       8.6,
+       12.32
+      ],
+      "target": [
+       -6,
+       4,
+       -30
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 40,
+     "area": [
+      -8,
+      -70,
+      8,
+      -6
+     ],
+     "facing": 180,
+     "walk": 0.6,
+     "bothWays": true,
+     "seed": 4
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -20
+    ],
+    "extent": 50
+   },
+   "sound": "whoosh"
+  },
+  {
+   "id": "radio_intro",
+   "cue": 3,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.4,
+       4.6,
+       -4.3
+      ],
+      "target": [
+       -4,
+       3.5,
+       -8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.8679999999999999,
+       4.402,
+       -5.11
+      ],
+      "target": [
+       -4,
+       3.5,
+       -8.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     2,
+     -8
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "listen",
+   "cue": 9,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "yaw": -90
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       4.7,
+       -4.4
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.16,
+       4.65,
+       -4.760000000000001
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "people",
+   "cue": 12,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0
+    }
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#c4d2ec",
+     "density": 0.0028
+    }
+   },
+   "actors": [
+    {
+     "character": "neighbour",
+     "pos": [
+      -2,
+      -8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "yaw": 30
+    },
+    {
+     "character": "bro",
+     "pos": [
+      10,
+      -40
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 180
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       5.5,
+       6
+      ],
+      "target": [
+       -3,
+       4.2,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.1,
+       5.37,
+       4.4
+      ],
+      "target": [
+       -3,
+       4.2,
+       -10
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 30,
+     "area": [
+      -8,
+      -60,
+      8,
+      -14
+     ],
+     "facing": 0,
+     "walk": 0.7,
+     "bothWays": true,
+     "seed": 9
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -12
+    ],
+    "extent": 30
+   }
+  },
+  {
+   "id": "meet",
+   "cue": 21,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0
+    }
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#c4d2ec",
+     "density": 0.0028
+    }
+   },
+   "actors": [
+    {
+     "character": "neighbour",
+     "pos": [
+      -3.5,
+      -8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "yaw": 40,
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 21
+      }
+     ]
+    },
+    {
+     "character": "mom",
+     "pos": [
+      0.5,
+      -8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      }
+     ],
+     "yaw": -40,
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 22
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       4.6,
+       6
+      ],
+      "target": [
+       -1.5,
+       4.0,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5,
+       4.54,
+       4.6
+      ],
+      "target": [
+       -1.5,
+       4.0,
+       -8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -1.5,
+     0,
+     -8
+    ],
+    "extent": 16
+   }
+  },
+  {
+   "id": "dad_radio",
+   "cue": 25,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 29,
+       "v": "happyArcs"
+      }
+     ],
+     "yaw": -90
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6,
+       4.9,
+       -4.6
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.2880000000000003,
+       4.816000000000001,
+       -5.008
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "dad_mom",
+   "cue": 34,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0
+    }
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#c4d2ec",
+     "density": 0.0028
+    }
+   },
+   "actors": [
+    {
+     "character": "dad",
+     "pos": [
+      -3,
+      -9
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "yaw": 50
+    },
+    {
+     "character": "mom",
+     "pos": [
+      0,
+      -9
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "yaw": -50
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       4.5,
+       4
+      ],
+      "target": [
+       -1.5,
+       4.2,
+       -9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5,
+       4.464,
+       2.44
+      ],
+      "target": [
+       -1.5,
+       4.2,
+       -9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -1.5,
+     0,
+     -9
+    ],
+    "extent": 16
+   }
+  },
+  {
+   "id": "friday",
+   "cue": 38,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": false
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0.5,
+      -3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -1.0,
+      -7.4
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       6.5,
+       8
+      ],
+      "target": [
+       -2,
+       3.4,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.2,
+       6.2,
+       6.8
+      ],
+      "target": [
+       -2,
+       3.4,
+       -6.5
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -4
+    ],
+    "extent": 18
+   }
+  },
+  {
+   "id": "turn_on",
+   "cue": 40,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": false
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": -90,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 41
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       5.0,
+       -6.0
+      ],
+      "target": [
+       -4.0,
+       3.4,
+       -8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.32000000000000006,
+       4.84,
+       -6.28
+      ],
+      "target": [
+       -4.0,
+       3.4,
+       -8.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "radio_on",
+   "cue": 45,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       4.3,
+       -5.0
+      ],
+      "target": [
+       -4,
+       3.5,
+       -8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.44,
+       4.124,
+       -5.836
+      ],
+      "target": [
+       -4,
+       3.5,
+       -8.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     2,
+     -8
+    ],
+    "extent": 8
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "face_shock",
+   "cue": 53,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "yaw": -90
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.0,
+       4.6,
+       -6.6
+      ],
+      "target": [
+       -1.0,
+       4.4,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.64,
+       4.576,
+       -6.768
+      ],
+      "target": [
+       -1.0,
+       4.4,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "six_months",
+   "cue": 57,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": -35
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.8,
+       5.0,
+       -3.4
+      ],
+      "target": [
+       -1.0,
+       4.0,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.52,
+       4.9,
+       -3.86
+      ],
+      "target": [
+       -1.0,
+       4.0,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -6
+    ],
+    "extent": 12
+   }
+  },
+  {
+   "id": "radio_say",
+   "cue": 63,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.0,
+       3.9,
+       -6.4
+      ],
+      "target": [
+       -4,
+       3.3,
+       -8.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.3,
+       3.7199999999999998,
+       -7.12
+      ],
+      "target": [
+       -4,
+       3.3,
+       -8.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     2,
+     -8
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "face_scared",
+   "cue": 69,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "yaw": -90
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6,
+       4.6,
+       -7.0
+      ],
+      "target": [
+       -1.0,
+       4.4,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.21,
+       4.569999999999999,
+       -7.15
+      ],
+      "target": [
+       -1.0,
+       4.4,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "radio_out",
+   "cue": 75,
+   "set": "bedroom",
+   "look": "BEDROOM_NIGHT",
+   "setParams": {
+    "radioOn": true
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -1.0,
+      -8.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "yaw": -90
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       4.6,
+       -4.8
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.04,
+       4.54,
+       -5.279999999999999
+      ],
+      "target": [
+       -1.0,
+       4.2,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 14,
+      "ampDeg": [
+       0.3,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 1
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -8
+    ],
+    "extent": 10
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "morning",
+   "cue": 79,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0
+    }
+   },
+   "lookOverrides": {
+    "fog": {
+     "color": "#c4d2ec",
+     "density": 0.0028
+    }
+   },
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -2,
+      -6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -2,
+      -20
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       5,
+       6
+      ],
+      "target": [
+       -2,
+       3.5,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       5,
+       2
+      ],
+      "target": [
+       -2,
+       3.5,
+       -22
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -12
+    ],
+    "extent": 24
+   },
+   "sound": "whoosh"
+  },
+  {
+   "id": "follow",
+   "cue": 82,
+   "set": "arcadeFront",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      1,
+      -4
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      0.5,
+      -10
+     ]
+    },
+    {
+     "character": "loopkid",
+     "pos": [
+      -3,
+      3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -95
+      }
+     ],
+     "to": [
+      -2.5,
+      -2
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1,
+       5.5,
+       16
+      ],
+      "target": [
+       0,
+       6.5,
+       -12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.88,
+       5.62,
+       12.64
+      ],
+      "target": [
+       0,
+       6.5,
+       -12
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -6
+    ],
+    "extent": 28
+   }
+  },
+  {
+   "id": "past_games",
+   "cue": 88,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      0,
+      6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -0.5,
+      -9
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5,
+       5.6,
+       12
+      ],
+      "target": [
+       0,
+       4,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       5.4,
+       -1
+      ],
+      "target": [
+       -0.5,
+       4,
+       -9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   }
+  },
+  {
+   "id": "claw_knock",
+   "cue": 94,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -4.2,
+      -15.8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "knock3",
+       "word": 95
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       5.2,
+       -9.5
+      ],
+      "target": [
+       -2.6,
+       4.2,
+       -15.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.888,
+       5.08,
+       -10.232
+      ],
+      "target": [
+       -2.6,
+       4.2,
+       -15.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -15
+    ],
+    "extent": 12
+   }
+  },
+  {
+   "id": "knock3",
+   "cue": 104,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -4.2,
+      -15.8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "knock3",
+       "word": 104
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       6.4,
+       -10.2
+      ],
+      "target": [
+       -3.0,
+       3.6,
+       -15.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.96,
+       6.064,
+       -10.872
+      ],
+      "target": [
+       -3.0,
+       3.6,
+       -15.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -15
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "knock2",
+   "cue": 106,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -4.2,
+      -15.8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "knock2",
+       "word": 108
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8.4,
+       5.2,
+       -11.2
+      ],
+      "target": [
+       -2.6,
+       3.8,
+       -16.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.82,
+       5.0600000000000005,
+       -11.68
+      ],
+      "target": [
+       -2.6,
+       3.8,
+       -16.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -15
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "secret",
+   "cue": 110,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -7.4,
+      -10.8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "yaw": 133
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.4,
+       4.8,
+       -13.6
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -10.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.760000000000001,
+       4.752,
+       -13.264
+      ],
+      "target": [
+       -7.4,
+       4.4,
+       -10.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -6,
+     0,
+     -11
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "knock_back",
+   "cue": 115,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -4.2,
+      -15.8
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 118,
+       "v": "scream"
+      }
+     ],
+     "yaw": 90,
+     "clips": [
+      {
+       "clip": "flinch",
+       "word": 118
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       5.2,
+       -8.6
+      ],
+      "target": [
+       -2.6,
+       4.2,
+       -15.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.216,
+       5.0600000000000005,
+       -9.58
+      ],
+      "target": [
+       -2.6,
+       4.2,
+       -15.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 24,
+      "f1": 40,
+      "ampDeg": [
+       0.4,
+       0.8
+      ],
+      "mode": "alt",
+      "bursts": 3
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -15
+    ],
+    "extent": 12
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "pull",
+   "cue": 120,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "clawAnim": [
+     6,
+     38,
+     0,
+     1
+    ]
+   },
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      -0.6,
+      -12.7
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "pullBack",
+       "word": 120
+      }
+     ],
+     "path": [
+      {
+       "f": 6,
+       "pos": [
+        -0.6,
+        -12.7
+       ]
+      },
+      {
+       "f": 38,
+       "pos": [
+        0.6,
+        -8.5
+       ]
+      }
+     ]
+    },
+    {
+     "character": "loopkid",
+     "pos": [
+      1.6,
+      -13.2
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      }
+     ],
+     "yaw": 200,
+     "clips": [
+      {
+       "clip": "pullBack",
+       "word": 120
+      }
+     ],
+     "path": [
+      {
+       "f": 6,
+       "pos": [
+        1.6,
+        -13.2
+       ]
+      },
+      {
+       "f": 38,
+       "pos": [
+        2.9,
+        -9.0
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       11.5,
+       6.2,
+       -5.5
+      ],
+      "target": [
+       0.6,
+       3.8,
+       -11.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10.628,
+       6.008,
+       -5.9879999999999995
+      ],
+      "target": [
+       0.6,
+       3.8,
+       -11.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -12
+    ],
+    "extent": 14
+   }
+  },
+  {
+   "id": "panel",
+   "cue": 128,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0,
+      -21.3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 0,
+     "blink": false
+    },
+    {
+     "character": "loopkid",
+     "pos": [
+      2.8,
+      -15.9
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "yaw": 195
+    },
+    {
+     "character": "bro",
+     "pos": [
+      4.8,
+      -15.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": 210
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       4.5,
+       -10.2
+      ],
+      "target": [
+       0.8,
+       3.3,
+       -19.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.192,
+       4.356,
+       -11.315999999999999
+      ],
+      "target": [
+       0.8,
+       3.3,
+       -19.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -17
+    ],
+    "extent": 14
+   },
+   "sound": "whoosh"
+  },
+  {
+   "id": "ots",
+   "cue": 134,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0,
+      -21.3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 0,
+     "blink": false
+    },
+    {
+     "character": "loopkid",
+     "pos": [
+      -3.0,
+      -15.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": 165
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2,
+       5.4,
+       -11.0
+      ],
+      "target": [
+       0.4,
+       3.4,
+       -21.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.008,
+       5.16,
+       -12.2
+      ],
+      "target": [
+       0.4,
+       3.4,
+       -21.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -18
+    ],
+    "extent": 12
+   }
+  },
+  {
+   "id": "myself",
+   "cue": 138,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0,
+      -21.3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 0,
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.6,
+       -16.0
+      ],
+      "target": [
+       0,
+       4.4,
+       -21.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       3.4,
+       -15.2
+      ],
+      "target": [
+       0,
+       2.4,
+       -21.3
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -20
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "candles",
+   "cue": 150,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       1.6,
+       -17.0
+      ],
+      "target": [
+       0,
+       0.4,
+       -22
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.6,
+       1.8,
+       -17.2
+      ],
+      "target": [
+       0,
+       0.4,
+       -22
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -21
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "hundreds",
+   "cue": 158,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6.4,
+       -16.4
+      ],
+      "target": [
+       0,
+       0,
+       -22.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       5.76,
+       -17.009999999999998
+      ],
+      "target": [
+       0,
+       0,
+       -22.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -21
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "sleeve",
+   "cue": 161,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0,
+      -21.3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 0,
+     "blink": false
+    },
+    {
+     "character": "loopkid",
+     "pos": [
+      -0.8,
+      -15.4
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": 180
+    },
+    {
+     "character": "bro",
+     "pos": [
+      1.6,
+      -15.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "yaw": -110,
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 163
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       5.0,
+       -24.6
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -15.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6600000000000001,
+       4.9,
+       -23.64
+      ],
+      "target": [
+       0.4,
+       4.0,
+       -15.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     1.5,
+     0,
+     -15
+    ],
+    "extent": 10
+   }
+  },
+  {
+   "id": "dont_touch",
+   "cue": 166,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      1.6,
+      -15.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "yaw": 200,
+     "talk": [
+      166,
+      169
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.6,
+       -20.4
+      ],
+      "target": [
+       1.6,
+       4.4,
+       -15.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.072,
+       4.576,
+       -19.752
+      ],
+      "target": [
+       1.6,
+       4.4,
+       -15.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     1.5,
+     0,
+     -15
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "first_one",
+   "cue": 172,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    }
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      0,
+      -21.3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 177,
+       "v": "smug"
+      }
+     ],
+     "yaw": 0,
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.6,
+       -15.4
+      ],
+      "target": [
+       0,
+       4.4,
+       -21.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.656,
+       4.564,
+       -16.462
+      ],
+      "target": [
+       0,
+       4.4,
+       -21.3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -20
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "door",
+   "cue": 180,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    },
+    "doorAnim": [
+     8,
+     30,
+     0,
+     0.8
+    ]
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       4.6,
+       2.0
+      ],
+      "target": [
+       9,
+       4.0,
+       14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.15,
+       4.54,
+       3.2
+      ],
+      "target": [
+       9,
+       4.0,
+       14
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     8,
+     0,
+     10
+    ],
+    "extent": 14
+   },
+   "sound": "whoosh"
+  },
+  {
+   "id": "look_door",
+   "cue": 184,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    },
+    "doorOpen": 0.8
+   },
+   "actors": [
+    {
+     "character": "bro",
+     "pos": [
+      1.6,
+      -15.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "lookLeft",
+       "word": 186
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       4.6,
+       -20.6
+      ],
+      "target": [
+       1.6,
+       4.4,
+       -15.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.248,
+       4.576,
+       -19.928
+      ],
+      "target": [
+       1.6,
+       4.4,
+       -15.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     1.5,
+     0,
+     -15
+    ],
+    "extent": 8
+   }
+  },
+  {
+   "id": "yesterday",
+   "cue": 192,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    },
+    "doorOpen": 0.8
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      9,
+      13.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      8.6,
+      10.6
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       4.2,
+       -2.0
+      ],
+      "target": [
+       8.8,
+       4.0,
+       12.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.72,
+       4.17,
+       0.10000000000000009
+      ],
+      "target": [
+       8.8,
+       4.0,
+       12.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     8,
+     0,
+     10
+    ],
+    "extent": 14
+   }
+  },
+  {
+   "id": "hide",
+   "cue": 196,
+   "set": "arcade",
+   "look": "ARCADE_NEON",
+   "setParams": {
+    "claw": {
+     "pulled": 1
+    },
+    "doorOpen": 0.8
+   },
+   "actors": [
+    {
+     "character": "loopkid",
+     "pos": [
+      -5.6,
+      -3.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "yaw": 60,
+     "clips": [
+      {
+       "clip": "duck",
+       "word": 196
+      }
+     ]
+    },
+    {
+     "character": "bro",
+     "pos": [
+      -7.4,
+      -0.6
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "yaw": 70,
+     "clips": [
+      {
+       "clip": "duck",
+       "at": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.4,
+       4.8,
+       4.6
+      ],
+      "target": [
+       -6.5,
+       3.0,
+       -2.3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.01,
+       4.62,
+       3.9099999999999997
+      ],
+      "target": [
+       -6.5,
+       3.0,
+       -2.3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     -6,
+     0,
+     -2
+    ],
+    "extent": 10
+   },
+   "sound": "hit"
+  }
+ ]
+}

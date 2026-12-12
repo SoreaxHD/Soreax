@@ -66,3 +66,20 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+
+// knocking on something in front: the right arm held forward, the fist tapping (3 taps, or 2)
+const taps = (n: number) => {
+  const k: { f: number; v: number; ease?: "snap" | "sine" }[] = [{ f: 0, v: 0 }, { f: 3, v: 88, ease: "snap" }];
+  for (let i = 0; i < n; i++) k.push({ f: 6 + i * 6, v: 72, ease: "snap" }, { f: 9 + i * 6, v: 88, ease: "snap" });
+  return k;
+};
+clips.add("knock3", { tracks: { "R.shoulderPitch": taps(3), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: -8, ease: "snap" }] } });
+clips.add("knock2", { tracks: { "R.shoulderPitch": taps(2), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: -8, ease: "snap" }] } });
+// both arms forward gripping, leaning back: pulling something heavy
+clips.add("pullBack", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 82, ease: "snap" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: -12, ease: "snap" }] } });
+// startled jump back
+clips.add("flinch", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 2, v: 50, ease: "snap" }, { f: 10, v: 35 }]), torsoPitch: [{ f: 0, v: 0 }, { f: 2, v: -14, ease: "snap" }, { f: 10, v: -8 }], rootY: [{ f: 0, v: 0 }, { f: 2, v: 0.5, ease: "snap" }, { f: 5, v: 0, ease: "snap" }] } });
+// turning the head to look over the left shoulder
+clips.add("lookLeft", { tracks: { headYaw: [{ f: 0, v: 0 }, { f: 4, v: 55, ease: "snap" }] } });
+// ducking down to hide
+clips.add("duck", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 28, ease: "snap" }], rootY: [{ f: 0, v: 0 }, { f: 4, v: -0.9, ease: "snap" }], ...both("hipPitch", [{ f: 0, v: 0 }, { f: 4, v: 40, ease: "snap" }]), ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 40, ease: "snap" }]) } });

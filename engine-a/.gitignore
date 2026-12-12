@@ -1,0 +1,6 @@
+node_modules/
+frames/
+caps/
+st/
+log_*.txt
+*.mp4

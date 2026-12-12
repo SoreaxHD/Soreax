@@ -1,0 +1,43 @@
+# Engine A: the LoopKid video engine
+
+The engine that made the first LoopKid "In this town…" videos (three.js in a headless browser, rendered frame by
+frame). **The user chose Engine A for every LoopKid video.** `blocky-studio/` (the skill engine) is the second engine;
+use it only when asked.
+
+Each episode is a self-contained folder: the engine files plus that episode's shots, word timings and sound mix.
+
+| Folder | Episode | Characters |
+|---|---|---|
+| `radio/` | Radio (episode 1) | LoopKid model + restyled cast (current standard) |
+| `angel/` | Schutzengel (episode 2) | still the old block characters: port the model cast before remaking it |
+
+## Files in an episode
+- `lib.js`: sets, props, block characters (`makeChar`), animation helpers (`walk`, `idle`, `life`).
+- `model.js` (radio): the user's real LoopKid Roblox model (`LoopKid.fbx`, R15). `makeChar({ model: '<style>' })` builds
+  a character on it; the block rig's group rotations are copied onto the bones every frame (`ch.apply()`).
+  `STYLES` holds the looks:
+  - `loopkid`: exactly as the model is (cap, goggles, katanas, own face). His face does not change.
+  - everyone else: cap, goggles, katanas and the model's hair hidden; a drawn face projected onto the head
+    (expressions and blinking work: `setExpr`, `life`); their own hair taken from the block hair styles
+    (`hairStyle` in the character options); clothes split by body part (`parts`: torso, upperArms, forearms,
+    hands, legs, feet; `'SKIN'` = the character's skin colour).
+  - The user wants **visible variety**: every side character a different hairstyle, face and outfit; the little
+    brother smaller (`kid: true` = 0.8).
+- `shots.js`: the episode. `SHOTS = [[start, end, () => ({ scene, cam, update(lt, t) })], …]` in seconds of the
+  original timing; the cast constants (`ME`, `BRO`, `DAD`, …) at the top pick the style with `model: '<style>'`.
+- `main.js`: renderer, post effects, captions; `SPEED` 1.29 (the voice is sped up), `timemap.json` maps the
+  recording's time to the scene timing.
+- `words.json`: word timings of the narration (captions). `mix.m4a`: the final sound (voice + music + effects).
+- `render.mjs`: `node render.mjs frames <a> <b> frames 30` | `caps <a> <b> caps 30` | `stills <t1,t2,…> x st`.
+
+## Render
+```
+./render.sh radio        # npm install on first use, 4 workers, writes radio/out.mp4
+```
+About 30–40 minutes for a 51 s episode on 4 CPUs. To check shots first:
+`cd radio && node render.mjs stills 4.1,22.7 x st` (times in seconds of the final video).
+
+## A new episode
+Copy `radio/` to a new folder, then replace `shots.js` (scenes), `words.json` (align the new narration),
+`timemap.json` (`[[0,0],[1,1]]` when the scenes are timed on the same recording as `words.json`; `words.json` is measured on the unsped voice, `SPEED` in `main.js` converts), `script.txt` and `mix.m4a`.
+Keep `model.js` and the `model:` cast entries so LoopKid and the varied cast stay.

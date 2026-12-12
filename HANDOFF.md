@@ -1,0 +1,33 @@
+# Handoff: LoopKid videos (state of 2026-12-12)
+
+Read this first in a new chat. The user writes German; answer in German.
+
+## Decisions by the user
+- **Engine A (`engine-a/`) is the engine for every LoopKid video.** See `engine-a/README.md`.
+- The hero is always LoopKid, the user's own Roblox model (`engine-a/radio/LoopKid.fbx`; the originals are in
+  `blocky-studio/models/loopkid_roblox/`).
+- The side cast must show **variety**: every character its own hairstyle, drawn face with expressions and outfit,
+  in the LoopKid model style; the little brother smaller. Two renders where everyone was the recoloured LoopKid
+  (same hair, face and suit) were rejected as "kompletter Müll".
+- Streets: the sunny suburb, roads a bit wider; few people in the background.
+- The user records the voice and supplies the music; videos are portrait, one white word on screen at a time.
+
+## Done
+- Radio (episode 1) in Engine A with the model cast: `engine-a/radio/` (render: `engine-a/render.sh radio`).
+- Radio also in the skill engine (`blocky-studio/`, project `projects/radio`), same cast idea
+  (`modelStyle` with `face`, `hair`, `parts` in `projects/radio/cast.json`). Kept as the second option.
+- Skill `animate-roblox-characters` saved in `.claude/skills/`; it needs Blender MCP and Roblox Studio on the
+  user's own PC (not available in a cloud session).
+
+## Next
+1. Schutzengel (episode 2) remake in Engine A: `engine-a/angel/` still uses the old block characters. Port the
+   model cast from `radio/`: copy `model.js` and `LoopKid.fbx`, take the `loadModel` / `ch.apply()` lines from
+   `radio/main.js` and the `makeChar` model branch from `radio/lib.js` (angel's `lib.js` differs from radio's, so
+   merge by hand), add `model: '<style>'` to the cast constants in `shots.js` with new `STYLES` for its characters.
+   Check stills, then `./render.sh angel` and send the MP4.
+2. Ask the user for feedback on the Radio renders before changing the look further.
+
+## Rendering on this cloud machine
+- No GPU: renders run on software GL. Engine A takes about 30–40 minutes for 51 s with 4 workers.
+- Use full absolute paths when naming files to the user; send finished videos with the file-send tool.
+- Commit and push to the session's working branch only.

@@ -29,7 +29,8 @@ Read this first in a new chat. The user writes German; answer in German.
 
 ## Rendering
 - On the user's Windows PC (`E:\Soreax`): Node, ffmpeg and Playwright Chromium are installed; run `render.sh` from
-  Git Bash with Node and ffmpeg on the PATH (see `engine-a/README.md`). Schutzengel: 25 minutes with 6 workers.
+  Git Bash with Node and ffmpeg on the PATH (see `engine-a/README.md`). It renders on the RTX 4060 Ti (`GL=gpu`,
+  2 workers): Schutzengel in about 2 minutes. Do not use `GL=cpu` there: it pins the CPU at 100 % for 25 minutes.
 - On a cloud machine: no GPU, renders run on software GL. Engine A takes about 30–40 minutes for 51 s with 4 workers.
 - Use full absolute paths when naming files to the user; send finished videos with the file-send tool.
 - Commit and push to the session's working branch only.

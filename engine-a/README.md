@@ -45,7 +45,9 @@ Keep `model.js` and the `model:` cast entries so LoopKid and the varied cast sta
 ## On the user's Windows PC
 Node.js, ffmpeg (winget) and Playwright's Chromium (`npm install` in the episode folder, then `npx playwright install
 chromium`) are installed. Run `render.sh` from Git Bash with Node and ffmpeg on the PATH, e.g.
-`PATH="/c/Program Files/nodejs:$PATH" ./render.sh angel 6`. A still takes 1–5 s here.
+`PATH="/c/Program Files/nodejs:$PATH" ./render.sh angel`. There it renders on the graphics card (RTX 4060 Ti, `GL=gpu`,
+2 workers by default): Schutzengel in under 2 minutes at moderate CPU load. `GL=cpu ./render.sh …` forces SwiftShader
+(software rendering, all on the CPU: 25 minutes with 6 workers and the CPU at 100 %).
 
 ## Model cast extras (angel/model.js)
 - `model: 'auto'` builds a look from the character's own colours (`autoStyle`): crowds, angels, passers-by.

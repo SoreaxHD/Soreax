@@ -23,6 +23,10 @@ export const characterDef = z.object({
     hide: z.array(z.string()).optional(),
     colors: z.record(z.string(), hex).optional(),
     hair: z.object({ style: z.enum(HAIR_STYLES), color: hex, y: z.number().optional(), scale: z.number().optional() }).strict().optional(),
+    /** recolour the main fabric (the material whose name contains "Suit") by body part, found from the skin weights */
+    parts: z.object({ torso: hex.optional(), upperArms: hex.optional(), forearms: hex.optional(), hands: hex.optional(), legs: hex.optional(), feet: hex.optional() }).strict().optional(),
+    /** replace the model's own face with the drawn, animated face (expressions, talking, blinking) in the skin colour */
+    face: z.object({ y: z.number().optional(), size: z.number().optional() }).strict().optional(),
   }).strict().optional(),
   /** overall size: 1 = adult, about 0.78 = a younger kid */
   scale: z.number().min(0.4).max(1.5).optional(),

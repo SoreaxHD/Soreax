@@ -4,10 +4,10 @@
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0.00 | 0.70 | In this town, | suburb | SUBURB_DAY | mom [neutralTalk]; neighbour [neutralTalk] | 9 fire crowd | very wide, push-in 8 % | whoosh |
+| 1 | 0.00 | 0.70 | In this town, | suburb | SUBURB_DAY | mom [neutralTalk]; neighbour [neutralTalk]; walker1 [dotSmile] (walk); walker2 [neutralTalk] (walk); walker3 [happyArcs] (walk); walker4 [blank] (walk) | — | very wide, push-in 8 % | whoosh |
 | 2 | 0.70 | 1.27 | the radio plays the one song | bedroom | BEDROOM_NIGHT | — | — | close-up, push-in 18 % | — |
 | 3 | 1.97 | 0.87 | you'll hear tomorrow. | bedroom | BEDROOM_NIGHT | loopkid [happyArcs] | — | close-up, push-in 10 % | — |
-| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | suburb | SUBURB_DAY | neighbour [smug]; bro [neutralTalk] | 6 fire crowd | wide, push-in 10 % | transition |
+| 4 | 2.83 | 1.23 | Most people use it to figure out who they'll | suburb | SUBURB_DAY | neighbour [smug]; bro [neutralTalk]; walker1 [neutralTalk] (walk); walker3 [dotSmile] (walk); walker2 [blank] (walk) | — | wide, push-in 10 % | transition |
 | 5 | 4.07 | 0.87 | spend the day with. | suburb | SUBURB_DAY | neighbour [bigHappy] (wave); mom [laugh] (wave) | — | medium, push-in 10 % | pop_c |
 | 6 | 4.93 | 1.60 | My dad heard his wedding song the night before | bedroom | BEDROOM_NIGHT | dad [neutralTalk → happyArcs] | — | close-up, push-in 12 % | transition |
 | 7 | 6.53 | 1.10 | he met my mom. | suburb | SUBURB_DAY | dad [bigHappy]; mom [happyArcs] | — | medium, push-in 12 % | — |

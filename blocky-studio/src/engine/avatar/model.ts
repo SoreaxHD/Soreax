@@ -15,6 +15,8 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { buildHair } from "./hair";
+import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
+import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
 
 const cache = new Map<string, THREE.Object3D>();
 const d2r = Math.PI / 180;
@@ -86,6 +88,88 @@ const headBounds = (model: THREE.Object3D) => {
   return box;
 };
 
+/** the head material group as a plain mesh in world space (skinning applied), for projecting the face decal */
+const headMesh = (model: THREE.Object3D) => {
+  const pts: number[] = [], v = new THREE.Vector3();
+  model.updateMatrixWorld(true);
+  model.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (!m.isMesh || !Array.isArray(m.material)) return;
+    const pos = m.geometry.getAttribute("position"), idx = m.geometry.getIndex();
+    for (const g of m.geometry.groups) {
+      if (!(m.material as THREE.Material[])[g.materialIndex!].name.includes("Head")) continue;
+      for (let i = g.start; i < g.start + g.count; i++) {
+        const k = idx ? idx.getX(i) : i;
+        v.fromBufferAttribute(pos, k);
+        if (m.isSkinnedMesh) m.applyBoneTransform(k, v);
+        v.applyMatrix4(m.matrixWorld);
+        pts.push(v.x, v.y, v.z);
+      }
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo);
+};
+
+const faceTex = new Map<string, THREE.CanvasTexture>();
+/** a drawn face on a transparent square (the same drawings as the block avatar) */
+const faceTexture = (name: string, opts?: FaceOpts) => {
+  const key = faceKey(name, opts);
+  let t = faceTex.get(key);
+  if (t) return t;
+  const spec = EXPRESSIONS[name];
+  if (!spec) throw new Error(`unknown expression "${name}"`);
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  drawFace(c.getContext("2d")!, 512, spec, opts);
+  t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  faceTex.set(key, t);
+  return t;
+};
+
+type Part = "torso" | "upperArms" | "forearms" | "hands" | "legs" | "feet";
+const partOf = (bone: string): Part =>
+  /Hand/.test(bone) ? "hands" : /LowerArm/.test(bone) ? "forearms" : /UpperArm/.test(bone) ? "upperArms" : /Foot/.test(bone) ? "feet" : /Leg/.test(bone) ? "legs" : "torso";
+
+/** split the triangles of the "Suit" material by the body part their vertices are weighted to, each part with its own
+ *  colour. Works on a copy of the geometry. */
+const splitParts = (m: THREE.SkinnedMesh, colors: Partial<Record<Part, string>>) => {
+  const geo = m.geometry.clone(), mats = (m.material as THREE.Material[]).slice();
+  const ix = geo.getIndex(), idx = { getX: (i: number) => (ix ? ix.getX(i) : i) }, si = geo.getAttribute("skinIndex"), sw = geo.getAttribute("skinWeight");
+  const boneName = m.skeleton.bones.map((b) => b.name);
+  const vPart = (v: number) => { let best = 0, w = -1; for (let c = 0; c < 4; c++) { const x = sw.getComponent(v, c); if (x > w) { w = x; best = si.getComponent(v, c); } } return partOf(boneName[best]); };
+  const partMat = new Map<string, number>();
+  const out: number[] = [], groups: { start: number; count: number; materialIndex: number }[] = [];
+  for (const g of geo.groups) {
+    const mat = mats[g.materialIndex!];
+    if (!mat.name.includes("Suit")) { groups.push({ start: out.length, count: g.count, materialIndex: g.materialIndex! }); for (let i = g.start; i < g.start + g.count; i++) out.push(idx.getX(i)); continue; }
+    const byPart = new Map<number, number[]>();
+    for (let i = g.start; i < g.start + g.count; i += 3) {
+      const a = idx.getX(i), b = idx.getX(i + 1), c = idx.getX(i + 2);
+      const pa = vPart(a), pb = vPart(b), pc = vPart(c), p = pa === pb || pa === pc ? pa : pb === pc ? pb : pa;
+      const col = colors[p];
+      let mi = g.materialIndex!;
+      if (col) {
+        const key = mat.name + p;
+        if (!partMat.has(key)) { const pm = (mat as THREE.MeshStandardMaterial).clone(); pm.name = mat.name + "_" + p; pm.color.set(col); mats.push(pm); partMat.set(key, mats.length - 1); }
+        mi = partMat.get(key)!;
+      }
+      if (!byPart.has(mi)) byPart.set(mi, []);
+      byPart.get(mi)!.push(a, b, c);
+    }
+    for (const [mi, tri] of byPart) { groups.push({ start: out.length, count: tri.length, materialIndex: mi }); for (const t of tri) out.push(t); }
+  }
+  geo.setIndex(out);
+  geo.clearGroups();
+  for (const g of groups) geo.addGroup(g.start, g.count, g.materialIndex);
+  m.geometry = geo;
+  m.material = mats;
+};
+
 type Joint = { bone: THREE.Bone; restLocal: THREE.Quaternion; restWorld: THREE.Quaternion; restWorldInv: THREE.Quaternion };
 
 export class ModelAvatar {
@@ -94,6 +178,8 @@ export class ModelAvatar {
   private joints = new Map<string, Joint>();
   private tmpQ = new THREE.Quaternion();
   private tmpE = new THREE.Euler();
+  private faceMat: THREE.MeshStandardMaterial | null = null;
+  private expression = "";
 
   constructor(readonly def: CharacterDef & { model?: string }) {
     const src = def.model ? cache.get(def.model) : undefined;
@@ -109,10 +195,12 @@ export class ModelAvatar {
         if (st?.hide?.some((h) => c.name.includes(h))) c.visible = false;
         const col = st?.colors?.[c.name];
         if (col) c.color.set(col);
+        if (st?.face && c.name.includes("Head")) { c.map = null; c.color.set(def.skin); }
         return c;
       };
       m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
     });
+    if (st?.parts) model.traverse((o) => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh && Array.isArray(m.material)) splitParts(m, st.parts!); });
     const holder = new THREE.Group();
     holder.add(model);
     this.lean.add(holder);
@@ -138,21 +226,39 @@ export class ModelAvatar {
       this.joints.set(name, { bone, restLocal: bone.quaternion.clone(), restWorld, restWorldInv: restWorld.clone().invert() });
     }
 
-    // extra hair: a built-in hair shell (made for a head 1.2 tall with its origin at the chin), fitted to the model's head
+    // extra hair: a built-in hair shell (made for a head 1.2 wide, 1.2 deep and 1.2 tall with its origin at the chin),
+    // stretched to the model's head
     if (st?.hair) {
-      const hb = headBounds(model);
+      const hb = headBounds(model), sz = hb.getSize(new THREE.Vector3());
       const j = this.joints.get("Head")!;
       const a = new THREE.Object3D();
-      const k = (hb.max.y - hb.min.y) / 1.2 * (st.hair.scale ?? 1);
-      // place the anchor at the bottom centre of the head, body-aligned, in the Head bone's space
+      const k = st.hair.scale ?? 1;
       const p = new THREE.Vector3((hb.min.x + hb.max.x) / 2, hb.min.y + (st.hair.y ?? 0), (hb.min.z + hb.max.z) / 2);
-      j.bone.updateMatrixWorld(true);
-      a.position.copy(j.bone.worldToLocal(p));
-      a.quaternion.copy(j.restWorldInv);
-      a.scale.setScalar(k / j.bone.getWorldScale(new THREE.Vector3()).x);
-      a.add(buildHair(st.hair.style, st.hair.color));
-      a.traverse((o) => { o.castShadow = true; });
-      j.bone.add(a);
+      const hair = buildHair(st.hair.style, st.hair.color);
+      hair.scale.set(sz.x / 1.2 * k, sz.y / 1.2 * k, sz.z / 1.2 * k);
+      hair.traverse((o) => { o.castShadow = true; });
+      a.position.copy(p);
+      a.add(hair);
+      this.root.add(a);
+      this.root.updateMatrixWorld(true);
+      j.bone.attach(a); // keep the world placement, follow the head from now on
+    }
+
+    // drawn face: projected onto the front of the head, then carried by the Head bone
+    if (st?.face) {
+      const hb = headBounds(model), sz = hb.getSize(new THREE.Vector3());
+      const side = Math.min(sz.x, sz.y) * (st.face.size ?? 1);
+      const centre = new THREE.Vector3((hb.min.x + hb.max.x) / 2, hb.min.y + sz.y / 2 + (st.face.y ?? 0) * sz.y, hb.max.z);
+      const src = headMesh(model);
+      const geo = new DecalGeometry(src, centre, new THREE.Euler(0, 0, 0), new THREE.Vector3(side, side, sz.z * 0.9));
+      src.geometry.dispose();
+      this.faceMat = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+      const decal = new THREE.Mesh(geo, this.faceMat);
+      decal.renderOrder = 2;
+      this.root.add(decal);
+      this.root.updateMatrixWorld(true);
+      this.joints.get("Head")!.bone.attach(decal);
+      this.setExpression("neutralTalk");
     }
     if (def.scale) this.root.scale.setScalar(def.scale);
   }
@@ -182,8 +288,16 @@ export class ModelAvatar {
     this.lean.position.y = v("rootY");
   }
 
-  /** the face is part of the model: nothing to swap */
-  setExpression(_name: string, _opts?: unknown) {}
+  /** swap the drawn face (only when modelStyle.face replaced the model's own face) */
+  setExpression(name: string, opts?: FaceOpts) {
+    if (!this.faceMat) return;
+    if (this.def.eyes && this.def.eyes !== "round") opts = { ...(opts ?? {}), eyeStyle: this.def.eyes };
+    const key = faceKey(name, opts);
+    if (key === this.expression) return;
+    this.expression = key;
+    this.faceMat.map = faceTexture(name, opts);
+    this.faceMat.needsUpdate = true;
+  }
 
   /** hide everything but the head is not supported for models (sheets only) */
   showOnlyHead() {}

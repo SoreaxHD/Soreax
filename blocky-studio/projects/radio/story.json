@@ -37,6 +37,102 @@
       }
      ],
      "yaw": 200
+    },
+    {
+     "character": "walker1",
+     "pos": [
+      8.5,
+      -26
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      8.5,
+      -28
+     ]
+    },
+    {
+     "character": "walker2",
+     "pos": [
+      -8.5,
+      -34
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -8.5,
+      -32
+     ]
+    },
+    {
+     "character": "walker3",
+     "pos": [
+      9.2,
+      -42
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      9.2,
+      -40
+     ]
+    },
+    {
+     "character": "walker4",
+     "pos": [
+      -9.0,
+      -20
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -9.0,
+      -22
+     ]
     }
    ],
    "camera": {
@@ -71,22 +167,6 @@
      }
     ]
    },
-   "crowds": [
-    {
-     "palette": "fire",
-     "count": 9,
-     "area": [
-      -8,
-      -60,
-      8,
-      -16
-     ],
-     "facing": 180,
-     "walk": 0.6,
-     "bothWays": true,
-     "seed": 4
-    }
-   ],
    "shadow": {
     "focus": [
      -2,
@@ -254,6 +334,78 @@
       }
      ],
      "yaw": 180
+    },
+    {
+     "character": "walker1",
+     "pos": [
+      -8.5,
+      -22
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      -8.5,
+      -19
+     ]
+    },
+    {
+     "character": "walker3",
+     "pos": [
+      8.8,
+      -30
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      8.8,
+      -33
+     ]
+    },
+    {
+     "character": "walker2",
+     "pos": [
+      7.5,
+      -16
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      7.5,
+      -19
+     ]
     }
    ],
    "camera": {
@@ -288,22 +440,6 @@
      }
     ]
    },
-   "crowds": [
-    {
-     "palette": "fire",
-     "count": 6,
-     "area": [
-      -8,
-      -60,
-      8,
-      -24
-     ],
-     "facing": 0,
-     "walk": 0.7,
-     "bothWays": true,
-     "seed": 9
-    }
-   ],
    "shadow": {
     "focus": [
      -2,
@@ -451,26 +587,26 @@
      {
       "u": 0,
       "pos": [
-       -3.6,
-       4.9,
-       -4.6
+       -4.6,
+       4.8,
+       -3.3
       ],
       "target": [
        -1.0,
-       4.2,
+       3.9,
        -8.0
       ]
      },
      {
       "u": 1,
       "pos": [
-       -3.2880000000000003,
-       4.816000000000001,
-       -5.008
+       -4.167999999999999,
+       4.692,
+       -3.864
       ],
       "target": [
        -1.0,
-       4.2,
+       3.9,
        -8.0
       ],
       "ease": "linear"

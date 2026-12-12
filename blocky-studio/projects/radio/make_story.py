@@ -39,6 +39,7 @@ ARC = dict(set="arcade", look="ARCADE_NEON")
 STREET = dict(set="suburb", look="SUBURB_DAY")
 FRONT = dict(set="arcadeFront", look="DAY_SUN")
 PULLED = {"claw": {"pulled": 1}}
+WALK = [{"clip": "walk", "at": -100}]
 DOPPEL = A("loopkid", [0, -21.3], 0, ("blank",), blink=False)
 
 shots = []
@@ -51,8 +52,12 @@ def S(id, cue, base, actors, camera, **kw):
 
 
 # 1 In this town,
-S("town", 0, STREET, [A("mom", [-4, -14], 160), A("neighbour", [3, -22], 200)],
-  push([4, 9, 16], [-6, 4, -30], 0.08), crowds=[{"palette": "fire", "count": 9, "area": [-8, -60, 8, -16], "facing": 180, "walk": 0.6, "bothWays": True, "seed": 4}],
+S("town", 0, STREET, [A("mom", [-4, -14], 160), A("neighbour", [3, -22], 200),
+                       A("walker1", [8.5, -26], 180, ("dotSmile",), clips=WALK, to=[8.5, -28]),
+                       A("walker2", [-8.5, -34], 0, ("neutralTalk",), clips=WALK, to=[-8.5, -32]),
+                       A("walker3", [9.2, -42], 0, ("happyArcs",), clips=WALK, to=[9.2, -40]),
+                       A("walker4", [-9.0, -20], 180, ("blank",), clips=WALK, to=[-9.0, -22])],
+  push([4, 9, 16], [-6, 4, -30], 0.08),
   shadow={"focus": [-2, 0, -20], "extent": 50}, sound="whoosh")
 # 2 the radio plays the one song
 S("radio_intro", 3, dict(BED, setParams={"radioOn": True}), [], push([-1.4, 4.6, -4.3], RADIO, 0.18), shadow={"focus": [-4, 2, -8], "extent": 8})
@@ -60,8 +65,11 @@ S("radio_intro", 3, dict(BED, setParams={"radioOn": True}), [], push([-1.4, 4.6,
 S("listen", 9, dict(BED), [A("loopkid", [-1.0, -8.0], -90, ("happyArcs",))],
   push([-3.4, 4.7, -4.4], [-1.0, 4.2, -8.0], 0.1), shadow={"focus": [-2, 2, -8], "extent": 10})
 # 4 Most people use it to figure out who they'll
-S("people", 12, STREET, [A("neighbour", [-2, -8], 30, ("smug",)), A("bro", [10, -40], 180)],
-  push([6, 5.5, 6], [-3, 4.2, -10], 0.1), crowds=[{"palette": "fire", "count": 6, "area": [-8, -60, 8, -24], "facing": 0, "walk": 0.7, "bothWays": True, "seed": 9}],
+S("people", 12, STREET, [A("neighbour", [-2, -8], 30, ("smug",)), A("bro", [10, -40], 180),
+                         A("walker1", [-8.5, -22], 0, ("neutralTalk",), clips=WALK, to=[-8.5, -19]),
+                         A("walker3", [8.8, -30], 180, ("dotSmile",), clips=WALK, to=[8.8, -33]),
+                         A("walker2", [7.5, -16], 180, ("blank",), clips=WALK, to=[7.5, -19])],
+  push([6, 5.5, 6], [-3, 4.2, -10], 0.1),
   shadow={"focus": [-2, 0, -12], "extent": 30})
 # 5 spend the day with.
 S("meet", 21, STREET, [A("neighbour", [-3.5, -8], 40, ("bigHappy",), clips=[{"clip": "wave", "word": 21}]),
@@ -69,7 +77,7 @@ S("meet", 21, STREET, [A("neighbour", [-3.5, -8], 40, ("bigHappy",), clips=[{"cl
   push([-1.5, 4.6, 6], [-1.5, 4.0, -8], 0.1), shadow={"focus": [-1.5, 0, -8], "extent": 16})
 # 6 My dad heard his wedding song the night before
 S("dad_radio", 25, dict(BED, setParams={"radioOn": True}), [A("dad", [-1.0, -8.0], -90, ("neutralTalk", (29, "happyArcs")))],
-  push([-3.6, 4.9, -4.6], [-1.0, 4.2, -8.0], 0.12), shadow={"focus": [-2, 2, -8], "extent": 10})
+  push([-4.6, 4.8, -3.3], [-1.0, 3.9, -8.0], 0.12), shadow={"focus": [-2, 2, -8], "extent": 10})
 # 7 he met my mom.
 S("dad_mom", 34, STREET, [A("dad", [-3, -9], 50, ("bigHappy",)), A("mom", [0, -9], -50, ("happyArcs",))],
   push([-1.5, 4.5, 4], [-1.5, 4.2, -9], 0.12), shadow={"focus": [-1.5, 0, -9], "extent": 16})

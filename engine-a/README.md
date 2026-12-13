@@ -10,6 +10,7 @@ Each episode is a self-contained folder: the engine files plus that episode's sh
 |---|---|---|
 | `radio/` | Radio (episode 1) | LoopKid model + restyled cast (current standard) |
 | `angel/` | Schutzengel (episode 2) | LoopKid model + own cast (dad, mom, man, officer, mayor, girl); crowds and angels on `model: 'auto'` |
+| `sword/` | Das Schwert im Stein (episode 3, King Alden) | LoopKid model + Alden (kid, crown, cape) and a knight on `model: 'auto'`; spoken dialogue in three ElevenLabs voices |
 
 ## Files in an episode
 - `lib.js`: sets, props, block characters (`makeChar`), animation helpers (`walk`, `idle`, `life`).
@@ -48,6 +49,16 @@ chromium`) are installed. Run `render.sh` from Git Bash with Node and ffmpeg on 
 `PATH="/c/Program Files/nodejs:$PATH" ./render.sh angel`. There it renders on the graphics card (RTX 4060 Ti, `GL=gpu`,
 2 workers by default): Schutzengel in under 2 minutes at moderate CPU load. `GL=cpu ./render.sh …` forces SwiftShader
 (software rendering, all on the CPU: 25 minutes with 6 workers and the CPU at 100 %).
+
+## Episodes with dialogue (sword/)
+The voice comes from ElevenLabs, not a recording: narrator "Adam - Engaging, Friendly and Bright" (the user's Schutzengel
+voice), LoopKid "Geno", Alden "Valf" (ids in `sword/audio/takes.json`). One take per speaker; `audio/build.mjs` cuts the
+lines out using the word timings ElevenLabs returns, lays them out in scene order with gaps for the action (`lines` in
+`takes.json`), puts an echo on the voice from the shaft, adds the cues from `audio/sfx.json` (the user's sound pack in
+`blocky-studio/sfx/`) and the Radio music bed, speeds it all up by 1.29 and writes `words.json` and `mix.m4a`.
+`audio/lines.json` lists where every line sits (unsped seconds, the time base of `shots.js`). `lib.js` there has extra
+faces: `talk`, `talkworried`, `talkhappy` (mouth open while a character speaks) and `shy`; `ch.statue` freezes a
+character. `sword.js` holds the episode's props and the town square with the shaft.
 
 ## Model cast extras (angel/model.js)
 - `model: 'auto'` builds a look from the character's own colours (`autoStyle`): crowds, angels, passers-by.

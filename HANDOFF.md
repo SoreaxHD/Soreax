@@ -24,8 +24,12 @@ Read this first in a new chat. The user writes German; answer in German.
   caps, sash, life jacket, wings and halos on `headSlot` / `torsoSlot`. LoopKid stays kid-sized (0.8) in this
   episode because its shots are framed for that (in Radio he is full size).
 
+- Das Schwert im Stein (episode 3) in Engine A: `engine-a/sword/` (render `sword/out.mp4`, 42.6 s, not in git). Script
+  from the user; voices generated on ElevenLabs (narrator = the user's Schutzengel voice "Adam", LoopKid "Geno", Alden
+  "Valf"; the user picked the narrator and asked for other ElevenLabs voices for the speaking roles). LoopKid full size.
+
 ## Next
-1. Ask the user for feedback on the Schutzengel and Radio renders before changing the look further.
+1. Ask the user for feedback on the Schwert, Schutzengel and Radio renders before changing the look further.
 
 ## Rendering
 - On the user's Windows PC (`E:\Soreax`): Node, ffmpeg and Playwright Chromium are installed; run `render.sh` from

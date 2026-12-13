@@ -1,0 +1,97 @@
+{
+ "total": 55,
+ "video": 42.636,
+ "lines": [
+  {
+   "id": "N1",
+   "who": "narr",
+   "start": 0,
+   "end": 6.52,
+   "text": "LoopKid pulled the sword from the stone with two fingers. Then something under the town pulled it back."
+  },
+  {
+   "id": "A1",
+   "who": "alden",
+   "start": 7.72,
+   "end": 10.16,
+   "text": "Hey! I'm still down here!"
+  },
+  {
+   "id": "L1",
+   "who": "lk",
+   "start": 10.65,
+   "end": 11.97,
+   "text": "You're the one pulling?"
+  },
+  {
+   "id": "A2",
+   "who": "alden",
+   "start": 12.43,
+   "end": 15.23,
+   "text": "Yeah. You're the first one who pulled back."
+  },
+  {
+   "id": "N2",
+   "who": "narr",
+   "start": 16.71,
+   "end": 21.11,
+   "text": "LoopKid knew that crooked crown. He'd walked past its statue every day."
+  },
+  {
+   "id": "L2",
+   "who": "lk",
+   "start": 21.71,
+   "end": 23.31,
+   "text": "How long have you been down there?"
+  },
+  {
+   "id": "A3",
+   "who": "alden",
+   "start": 23.79,
+   "end": 25.75,
+   "text": "Why? Did I miss the tournament?"
+  },
+  {
+   "id": "L3",
+   "who": "lk",
+   "start": 26.85,
+   "end": 30.57,
+   "text": "Hold it steady. When I say pull, pull slowly."
+  },
+  {
+   "id": "N3",
+   "who": "narr",
+   "start": 31.12,
+   "end": 37.12,
+   "text": "For the first time in three hundred years, someone reached past the sword and took the boy's hand."
+  },
+  {
+   "id": "A4",
+   "who": "alden",
+   "start": 40.32,
+   "end": 41.8,
+   "text": "They called me brave?"
+  },
+  {
+   "id": "L4",
+   "who": "lk",
+   "start": 42.4,
+   "end": 44.72,
+   "text": "You held on for three hundred years."
+  },
+  {
+   "id": "A5",
+   "who": "alden",
+   "start": 45.9,
+   "end": 49.42,
+   "text": "I dropped my sword and went after it. Please don't tell them."
+  },
+  {
+   "id": "L5",
+   "who": "lk",
+   "start": 51.02,
+   "end": 53.26,
+   "text": "Your statue. Your story."
+  }
+ ]
+}

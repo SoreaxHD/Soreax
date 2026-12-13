@@ -4,3 +4,4 @@ caps/
 st/
 log_*.txt
 *.mp4
+audio/*.wav

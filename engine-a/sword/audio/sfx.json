@@ -1,0 +1,22 @@
+[
+  ["whoosh_short", 2.15, -4],
+  ["whoosh_air", 5.42, -2],
+  ["knock", 5.55, -3],
+  ["pop_soft", 7.32, 0],
+  ["whoosh_air", 7.45, -6],
+  ["knock_back", 8.3, -4],
+  ["transition", 10.4, -8],
+  ["bell_pop", 16.2, -3],
+  ["riser", 16.75, -8],
+  ["transition", 18.75, -6],
+  ["click", 26.9, -6],
+  ["riser_burst", 33.85, -7],
+  ["pop_b", 36.15, -3],
+  ["whoosh_air", 37.6, -4],
+  ["knock2", 38.3, -3],
+  ["knock3", 38.55, -4],
+  ["money", 39.85, -4],
+  ["pop_c", 40.75, -3],
+  ["pop_soft_in", 51.35, 0],
+  ["bell_pop", 52.4, -6]
+]

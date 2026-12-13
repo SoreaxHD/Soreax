@@ -60,6 +60,15 @@ lines out using the word timings ElevenLabs returns, lays them out in scene orde
 faces: `talk`, `talkworried`, `talkhappy` (mouth open while a character speaks) and `shy`; `ch.statue` freezes a
 character. `sword.js` holds the episode's props and the town square with the shaft.
 
+## Narrator-only episodes (loop/, refund/)
+Adam (ElevenLabs voice s3TPKV1kjDlVtZbl4Ksh, eleven_v4) reads the whole script, dialogue included. **The voice must sound
+like the Schutzengel video:** `audio/build.mjs` speeds it up AND pitches it up by 1.29 (`asetrate`), not `atempo`
+(which keeps the pitch; that is why the sword narration sounds lower). Takes are `audio/n*.mp3` with word timings
+`audio/w*.json` from ElevenLabs Scribe (free); `PAUSES` inserts gaps for the action; `audio/sections.json` lists every
+sentence in unsped seconds (the time base of `shots.js`). Music is the user's "In this town" track (`audio/music.mp3`).
+Without his cap LoopKid needs hair: `capOff()` in `refund/shots.js` hides cap and goggles and puts spiky block hair in
+`headSlot` (the model has none on top). Shot overlays only draw in the default style when the shot sets `always: true`.
+
 ## Model cast extras (angel/model.js)
 - `model: 'auto'` builds a look from the character's own colours (`autoStyle`): crowds, angels, passers-by.
 - Model characters carry `headSlot` (block-head space on the head bone) and `torsoSlot` (block-torso space on the

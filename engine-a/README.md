@@ -11,6 +11,14 @@ Each episode is a self-contained folder: the engine files plus that episode's sh
 | `radio/` | Radio (episode 1) | LoopKid model + restyled cast (current standard) |
 | `angel/` | Schutzengel (episode 2) | LoopKid model + own cast (dad, mom, man, officer, mayor, girl); crowds and angels on `model: 'auto'` |
 | `sword/` | Das Schwert im Stein (episode 3, King Alden) | LoopKid model + Alden (kid, crown, cape) and a knight on `model: 'auto'`; spoken dialogue in three ElevenLabs voices |
+| `loop/`, `refund/` | The 7:12 loop, Refund (episodes 4, 5) | Adam narrates everything |
+| `duel/`, `ouroboros/`, `ouroboros2/`, `ouroboros3/` | The screaming swords; Ouroboros parts 1–3 | Adam; `world.js` sets |
+| `gojo/`, `naruto/` | Gojo and Geto; Naruto's shadow clones | franchise characters in the model style (`city.js`, `ninja.js`) |
+| `laptop/` | God's laptop, EARTH.EXE | heaven and the laptop UI (`godlab.js`, `screen.js`) |
+| `moon/` | The moon's health bar | moon, bars, missiles, observatory, creature (`moonlab.js`) |
+
+The step-by-step routine for a new episode (voice, pauses, stills with `tools/sheet.sh`, quiet sound effects,
+render with `GL=gpu`) is in `../HANDOFF.md`.
 
 ## Files in an episode
 - `lib.js`: sets, props, block characters (`makeChar`), animation helpers (`walk`, `idle`, `life`).

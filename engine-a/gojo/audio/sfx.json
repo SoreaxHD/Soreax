@@ -1,0 +1,6 @@
+[["fx/murmur",0.2,-25],["fx/hit",0.7,-25],["fx/hit",1.9,-26],["fx/hit",3.1,-26],["fx/hit",4.3,-26],
+["whoosh_quick",5.5,-24],["fx/hit",6.15,-21],["fx/rain",9.2,-21],
+["fx/cheer",21.0,-22],["whoosh_air",23.6,-20],["fx/hit",24.25,-20],["fx/blink",26.05,-19],["fx/hit",26.99,-21],
+["clock_tick",28.95,-18],["fx/hush",28.9,-25],["fx/hit",30.83,-21],
+["fx/heart",46.3,-19],["fx/shatter",50.3,-17],["pop_soft",52.85,-18],["fx/hush",55.0,-22],
+["whoosh_short",58.4,-23],["fx/glow",59.8,-22],["whoosh_quick",68.2,-24],["fx/stinger",70.6,-17],["fx/heart",74.4,-18],["fx/bell",81.3,-22]]

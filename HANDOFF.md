@@ -1,4 +1,4 @@
-# Handoff: LoopKid videos (state of 2026-12-17)
+# Handoff: LoopKid videos (state of 2026-12-19)
 
 Read this first in a new chat, then `engine-a/README.md`. The user writes German; answer in German.
 
@@ -37,11 +37,12 @@ Read this first in a new chat, then `engine-a/README.md`. The user writes German
 | `naruto/` | Naruto's thousand shadow clones search for LoopKid |
 | `laptop/` | God left his laptop open: EARTH.EXE (heaven, settings sliders, deleted characters) |
 | `moon/` | A health bar above the moon; the moon was a prison; EARTH — 100 HP |
+| `gfx/` | 10 s graphics test (golden-hour street, varied cast, LoopKid walks out of the sun); **the template for new episodes** |
 
 Open point on `moon/`: the observatory shots are still dark and close; offer to brighten them if the user asks.
 
 ## Making a new episode (the routine)
-1. **New folder:** copy the latest episode (`moon/`) to `engine-a/<name>/` (node_modules come along; otherwise
+1. **New folder:** copy `gfx/` (the upgraded engine, see below) to `engine-a/<name>/` (node_modules come along; otherwise
    `npm install`). Empty `audio/sfx.json` to `[]`.
 2. **Voice (ElevenLabs MCP):** in flow `P2XNww26qdgYZQWOMqtC` call `creative_generate_speech` (voice above,
    `eleven_v4`, `generations_count` 1) with the script, then `creative_transcribe_audio` with `connect_from` = the
@@ -66,6 +67,27 @@ Open point on `moon/`: the observatory shots are still dark and close; offer to 
 
 PATH for Git Bash: `/c/Program Files/nodejs` and
 `/c/Users/SoRea/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.1-full_build/bin`.
+
+## The graphics upgrade (gfx/, 2026-12-19; the user approved all of it)
+- `main.js`: renders 1.5× and scales down, GTAO contact shadows, image-based fill light in every scene, 4K sun shadows,
+  a colour-grade shader (no flat orange wash). `?v=old` renders the old look, `?night=1` the gfx test by moonlight;
+  `render.mjs` passes extra page params from `Q=` (e.g. `Q=night=1 node render.mjs stills …`).
+- Side cast: `person({...})` in `cast.js` (not `randomPerson`). Each gets its own drawn face (`face: <id>`, `faces.js`:
+  eyes, brows, glasses, blush; `beard: 1` stubble, `2` full, `3` moustache, `4` goatee, `beardColor`), height `h`,
+  build `wide`, hair incl. `ponytail`, `bun`, `afro`, `hat: 'beanie' | 'cap'`, `headphones`, `backpack`, `skirt`,
+  `print` on the shirt (`stripes`, `star`, `heart`, `bolt`, `smile`, `plaid`, `hoodie`, `number:7`, `text:TOWN`) and
+  props in the hands (`holdR`/`holdL`: `phone`, `cup`, `bag`, `paper`). `clothes.inner` must stay close to `top`
+  (it colours the sleeve cuffs too).
+- Side characters get a smooth head: the model head has LoopKid's eye creases, which showed as "invisible glasses"
+  on every drawn face. LoopKid keeps his own head and face. No 3D beard blocks (`addBeard`/`addStubble`) on model
+  characters: draw beards into the face.
+- Model characters have elbows, knees and a chest: `ch.foreL/foreR/shinL/shinR/chest`; poses `stand(ch, t, k,
+  'phone'|'cup'|'paper'|'pockets')`, `talk`, `wave`, `shrug`, `walk2` (knees), `lookAt(ch, point, amount)`.
+  Bone slots: `ch.handL/handR` (props follow the hand), `ch.chestSlot` (prints).
+- `ambient.js`: `dust`, `birds`, `leaves` (push their update into `scene.userData.tick`), `night(scene, {lamps})` for
+  night scenes (moon key + rim + warm lamp pools) and `faceFill(scene)` so faces never go black.
+- Camera: `cam.userData.aperture`/`maxblur`/`focus` per frame (rack focus, focus pulls); portraits for close-ups.
+- Portrait framing: the model head is big; a medium close-up needs ~7 units distance at fov 30, a group of two ~12.
 
 ## Engine notes learned the hard way
 - `SPEED` 1.29: shot times are unsped seconds; a still at video time = unsped / 1.29.

@@ -16,6 +16,7 @@ Each episode is a self-contained folder: the engine files plus that episode's sh
 | `gojo/`, `naruto/` | Gojo and Geto; Naruto's shadow clones | franchise characters in the model style (`city.js`, `ninja.js`) |
 | `laptop/` | God's laptop, EARTH.EXE | heaven and the laptop UI (`godlab.js`, `screen.js`) |
 | `moon/` | The moon's health bar | moon, bars, missiles, observatory, creature (`moonlab.js`) |
+| `gfx/` | Graphics test, the template for new episodes | upgraded renderer, varied cast (`cast.js`, `faces.js`), `ambient.js` |
 
 The step-by-step routine for a new episode (voice, pauses, stills with `tools/sheet.sh`, quiet sound effects,
 render with `GL=gpu`) is in `../HANDOFF.md`.
